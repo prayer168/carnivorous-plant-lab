@@ -1,0 +1,35 @@
+import { defineConfig } from "vite";
+import { viteSingleFile } from "vite-plugin-singlefile";
+import { readFileSync } from "node:fs";
+export default defineConfig(({ mode }) => {
+  const teacher = mode === "teacher";
+  return {
+    base: "./",
+    plugins: [
+      viteSingleFile(),
+      {
+        name: "offline-data",
+        resolveId(id) {
+          if (id === "lab-data") return "\0lab-data";
+        },
+        load(id) {
+          if (id === "\0lab-data")
+            return ["sessions", "lessons", "atlas", "internal"]
+              .map(
+                (k) =>
+                  "export const " +
+                  k +
+                  "=" +
+                  (teacher
+                    ? readFileSync(k + ".json", "utf8").replace(/^\uFEFF/, "")
+                    : "[]") +
+                  ";",
+              )
+              .join("\n");
+        },
+      },
+    ],
+    define: { TEACHER: JSON.stringify(teacher) },
+    build: { outDir: "dist/" + mode },
+  };
+});

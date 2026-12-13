@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.pdf
+test-*.png
+sessions.json
+lessons.json
+build.log
+atlas.json
+internal.json
+*.py
+kew.json
+species.json
+sources.json
+stage-test.mjs
+教師說明.md

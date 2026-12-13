@@ -1,0 +1,277 @@
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+.tabs button[aria-pressed="false"],
+.compare button:not(:last-child),
+.work button:last-of-type {
+  background: white;
+  color: #173e32;
+  border: 1px solid #bbccb9;
+}
+.tabs button {
+  padding: 8px 14px;
+}
+.compare {
+  position: sticky;
+  top: 0;
+  background: #f4f1e5;
+  padding: 10px;
+  z-index: 1;
+  border-radius: 12px;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+.shelf article,
+.activities button {
+  border-radius: 17px;
+  background: white;
+  border: 1px solid #dae1d7;
+  overflow: hidden;
+  max-width: 490px;
+}
+.specimen,
+.activities button {
+  display: block;
+  text-align: left;
+  color: #173e32;
+  padding: 0;
+  width: 100%;
+  font-weight: 400;
+}
+.specimen:hover,
+.activities button:hover {
+  background: #edf3e5;
+  color: #173e32;
+}
+.specimen img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  display: block;
+}
+.specimen span,
+.activities button {
+  display: block;
+  padding: 16px;
+}
+.shelf strong,
+.shelf i,
+.activities svg {
+  display: block;
+}
+.shelf strong {
+  font-size: 21px;
+  margin: 4px 0;
+}
+.shelf i,
+dialog i {
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+.shelf label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px;
+  border-top: 1px solid #eee;
+  cursor: pointer;
+}
+.shelf input {
+  width: 19px;
+  height: 19px;
+  accent-color: #173e32;
+  margin: 0;
+}
+.atlas details {
+  margin: 16px 0;
+}
+dialog {
+  width: min(94vw, 720px);
+  max-height: 90dvh;
+  border: 0;
+  border-radius: 18px;
+  color: inherit;
+  padding: 0 24px 26px;
+}
+dialog:has(.duo) {
+  width: min(95vw, 1080px);
+}
+dialog::backdrop {
+  background: #102e24aa;
+}
+dialog .heading {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 16px 0;
+  margin: 0;
+}
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+figure {
+  margin: 12px 0;
+}
+figure img {
+  height: 275px;
+  object-fit: contain;
+  width: 100%;
+  background: #f4f1e5;
+  border-radius: 14px;
+}
+figcaption {
+  font-size: 14px;
+  min-height: 74px;
+}
+.activities svg {
+  margin: 18px 0 0 auto;
+}
+.guide,
+.chart {
+  padding: 20px;
+  background: #edf2e8;
+  border-radius: 14px;
+  margin: 15px 0;
+}
+.guide b {
+  font-size: 20px;
+}
+.record > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 12px;
+  margin-top: 12px;
+}
+.record button {
+  padding: 6px 10px;
+}
+.import {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.import input {
+  max-width: 230px;
+  margin: 0;
+}
+.chart {
+  background: white;
+  break-inside: avoid;
+}
+.work h3 {
+  margin-top: 26px;
+}
+.work .panel h3 {
+  margin-top: 0;
+}
+.work input {
+  min-width: 0;
+}
+.shelf button:focus-visible {
+  outline-offset: -4px;
+}
+@media (max-width: 950px) {
+  .compare {
+    top: 58px;
+  }
+}
+@media (max-width: 700px) {
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .record > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .record label:first-child {
+    grid-column: span 2;
+  }
+  .tabs,
+  .compare {
+    gap: 6px;
+  }
+  .compare button,
+  .tabs button {
+    padding: 6px 9px;
+  }
+  .duo {
+    gap: 10px;
+  }
+  .duo img {
+    height: 138px;
+  }
+  .duo section {
+    font-size: 15px;
+  }
+  dialog {
+    padding: 0 12px 18px;
+  }
+  .duo i {
+    font-size: 16px;
+  }
+  .compare {
+    position: static;
+  }
+  .atlas .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .specimen img {
+    height: 130px;
+  }
+  .specimen span {
+    padding: 9px;
+  }
+  .specimen strong {
+    font-size: 17px;
+  }
+  .specimen i {
+    font-size: 16px;
+    min-height: 54px;
+  }
+  .shelf label {
+    padding: 9px;
+    font-size: 15px;
+  }
+}
+@media print {
+  .work textarea {
+    min-height: 60px;
+  }
+  .record > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .work input,
+  .work select {
+    padding: 3px;
+  }
+  .work .panel {
+    break-inside: auto;
+  }
+  .work .record,
+  .work label,
+  .guide {
+    break-inside: avoid;
+  }
+  .work h3 {
+    break-after: avoid;
+  }
+}
+.specimen {
+  background: white;
+}
+.specimen:hover {
+  background: #edf3e5;
+}
+.specimen strong {
+  color: #173e32;
+}
