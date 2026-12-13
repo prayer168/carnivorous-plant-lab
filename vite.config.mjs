@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
         },
         load(id) {
           if (id === "\0lab-data")
-            return ["sessions", "lessons", "atlas", "internal"]
+            return ["sessions", "lessons", "atlas", "internal", "models"]
               .map(
                 (k) =>
                   "export const " +

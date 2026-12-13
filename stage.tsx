@@ -65,7 +65,13 @@ function Photo({ p }: { p: Plant }) {
     </figure>
   );
 }
-export function Atlas({ start }: { start: (p: Plant, i: number) => void }) {
+export function Atlas({
+  start,
+  view,
+}: {
+  view: (i: number) => void;
+  start: (p: Plant, i: number) => void;
+}) {
   const [q, search] = useState(""),
     [trap, filter] = useState(""),
     [group, choose] = useState("");
@@ -213,6 +219,32 @@ export function Atlas({ start }: { start: (p: Plant, i: number) => void }) {
                 {link(p.kew, "Kew 原生分布")}　{link(p.gb, "GBIF 學名配對")}
               </p>
               {p.spelling && <p>{p.spelling}</p>}
+              {[
+                "Dionaea",
+                "Nepenthes",
+                "Drosera",
+                "Sarracenia",
+                "Utricularia",
+                "Pinguicula",
+              ].includes(p.genus) && (
+                <button
+                  onClick={() => {
+                    dialog.current?.close();
+                    view(
+                      [
+                        "Dionaea",
+                        "Nepenthes",
+                        "Drosera",
+                        "Sarracenia",
+                        "Utricularia",
+                        "Pinguicula",
+                      ].indexOf(p.genus),
+                    );
+                  }}
+                >
+                  3D 類群示意
+                </button>
+              )}
               <details>
                 <summary>查核資料與延伸閱讀</summary>2026-12-13 查詢。GBIF
                 精確配對，中文名、異名、微棲地、光溫水與介質需求、保育等級及評估年份待核。
@@ -421,17 +453,37 @@ const csvCell = (v: string) =>
   (/^[\s]*[=+@-]/.test(v) && !Number.isFinite(Number(v)) ? "'" : "") +
   v.replaceAll('"', '""') +
   '"';
-export function Inquiry({
-  initial,
-}: {
-  initial: { plant: string; index: number };
-}) {
+export function Inquiry({ initial }: { initial: import("./mechanism").Trial }) {
   const [i, select] = useState(initial.index);
+  const [sim, simulation] = useState(false);
   const [book, write] = useState<Record<number, Sheet>>({});
   const [active, open] = useState(initial.index >= 0 || !activities.length);
   useEffect(() => {
     if (initial.index >= 0) {
+      simulation(!!initial.rows);
       select(initial.index);
+      if (initial.rows) {
+        open(true);
+        write((old) => {
+          const key = 100 + initial.index,
+            prior = old[key];
+          return {
+            ...old,
+            [key]: {
+              ...(prior || fresh(initial.index)),
+              plant: initial.plant,
+              origin: "模型或模擬",
+              simulated: true,
+              rows: [
+                ...(prior?.rows.filter((r) => r.some((v, k) => k !== 5 && v)) ||
+                  []),
+                ...initial.rows!,
+              ],
+            },
+          };
+        });
+        return;
+      }
       open(true);
       write((old) => ({
         ...old,
@@ -442,11 +494,19 @@ export function Inquiry({
       }));
     }
   }, [initial]);
-  const s = book[i] || fresh(i),
+  const key = sim ? 100 + i : i;
+  const s = book[key] || fresh(i),
     a = activities[i];
-  const title = a ? a[0].slice(2) : "自由探究";
+  const title = (sim ? "模擬 · " : "") + (a ? a[0].slice(2) : "自由探究");
   const patch = (changes: Partial<Sheet>) =>
-    write({ ...book, [i]: { ...s, ...changes } });
+    write({
+      ...book,
+      [key]: {
+        ...s,
+        ...changes,
+        ...(sim ? { origin: "模型或模擬", simulated: true } : {}),
+      },
+    });
   function load(raw: string) {
     try {
       const t = JSON.parse(raw);
@@ -470,7 +530,12 @@ export function Inquiry({
         throw Error();
       if (confirm("載入檔案並取代此題原有的暫存紀錄？")) {
         select(t.activity);
-        write({ ...book, [t.activity]: t });
+        simulation(t.simulated === true);
+        write({
+          ...book,
+          [t.simulated === true ? 100 + t.activity : t.activity]:
+            t.simulated === true ? { ...t, origin: "模型或模擬" } : t,
+        });
         open(true);
       }
     } catch {
@@ -514,6 +579,7 @@ export function Inquiry({
         <div className="bar">
           <button
             onClick={() => {
+              simulation(false);
               select(-1);
               open(true);
             }}
@@ -522,11 +588,29 @@ export function Inquiry({
           </button>
           {importer}
         </div>
+        <div className="bar">
+          {activities.map(
+            (x, j) =>
+              book[100 + j] && (
+                <button
+                  key={j}
+                  onClick={() => {
+                    select(j);
+                    simulation(true);
+                    open(true);
+                  }}
+                >
+                  模擬 · {x[0].slice(6)}
+                </button>
+              ),
+          )}
+        </div>
         <div className="shelf activities">
           {activities.map((x, j) => (
             <button
               key={j}
               onClick={() => {
+                simulation(false);
                 select(j);
                 open(true);
                 window.scrollTo(0, 0);
@@ -619,6 +703,7 @@ export function Inquiry({
           <label>
             資料來源
             <select
+              disabled={sim}
               value={s.origin}
               onChange={(e) => patch({ origin: e.target.value })}
             >
@@ -714,4 +799,3 @@ export function Inquiry({
     </div>
   );
 }
-

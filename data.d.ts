@@ -1,4 +1,10 @@
 declare module "lab-data" {
+  export const models: {
+    name: string;
+    labels: string[];
+    tip: string;
+    url: string;
+  }[];
   export const internal: string[];
   export const sessions: {
     id: string;
@@ -28,4 +34,3 @@ declare module "lab-data" {
   };
   export const atlas: Plant[];
 }
-

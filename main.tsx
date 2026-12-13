@@ -27,6 +27,7 @@ import art from "./cover.png";
 import { internal, sessions as privateSessions } from "lab-data";
 import { Atlas, Inquiry } from "./stage";
 import "./style.css";
+import { Mechanism, type Trial } from "./mechanism";
 declare const TEACHER: boolean;
 const names = [
   "計畫首頁",
@@ -279,6 +280,10 @@ function Home() {
         <a className="btn" href="#m04">
           <BookOpen />
           世界食蟲植物圖鑑
+        </a>
+        <a className="btn" href="#m05">
+          <Box />
+          3D 捕蟲機制
         </a>
         <a className="btn" href="#m07">
           <FlaskConical />
@@ -806,7 +811,7 @@ function Other({ n, d, update }: Props & { n: number }) {
           (
             {
               4: "30 種候選植物待逐種查核分類、棲地與媒體授權。",
-              5: "6 組模型與 8 項模擬規格待審查，暫無可操作模型。",
+
               6: "光照、溫度、水質與介質需要依物種核對。",
               7: "12 項探究活動尚待教師實測與審查。",
               8: "九組介面尚未連接設備。感測數據待補，白皮書與校正紀錄待核。",
@@ -822,7 +827,8 @@ function App() {
   const [n, go] = state(route),
     [menu, toggle] = state(false),
     [d, change] = state(defaults);
-  const [initial, begin] = state({ plant: "", index: -1 });
+  const [modelId, pickModel] = state(0);
+  const [initial, begin] = state<Trial>({ plant: "", index: -1 });
   const [visited, visit] = state(route() === 7);
   useEffect(() => {
     if (n === 7) visit(true);
@@ -903,8 +909,20 @@ function App() {
           <Report d={d} update={update} />
         ) : n === 4 ? (
           <Atlas
+            view={(i) => {
+              pickModel(i);
+              location.hash = href(5);
+            }}
             start={(p, i) => {
               begin({ plant: p.name, index: i });
+              location.hash = href(7);
+            }}
+          />
+        ) : n === 5 ? (
+          <Mechanism
+            first={modelId}
+            start={(t) => {
+              begin(t);
               location.hash = href(7);
             }}
           />
@@ -917,7 +935,7 @@ function App() {
           </div>
         )}
         <footer>
-          115 科教計畫 084　·　Stage C · 1.0　·　<a href="#m12">10 項待核對</a>
+          115 科教計畫 084　·　Stage D · 1.0　·　<a href="#m12">10 項待核對</a>
         </footer>
       </main>
     </>
