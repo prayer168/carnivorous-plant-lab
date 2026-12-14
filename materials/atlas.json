@@ -1,0 +1,843 @@
+[
+  {
+    "id": "P01",
+    "name": "捕蠅草",
+    "scientific_name": "Dionaea muscipula",
+    "genus": "Dionaea",
+    "family": "Droseraceae",
+    "trap_type": "夾合",
+    "biome": "亞熱帶",
+    "area": "美國南、北卡羅來納州東部",
+    "author": "(c) Galen Green, some rights reserved (CC BY-NC), uploaded by Galen Green",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/293878659",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A275898-2",
+    "gb": "https://www.gbif.org/species/5421410",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P02",
+    "name": "好望角毛氈苔",
+    "scientific_name": "Drosera capensis",
+    "genus": "Drosera",
+    "family": "Droseraceae",
+    "trap_type": "黏附",
+    "biome": "亞熱帶",
+    "area": "南非開普地區南部",
+    "author": "(c) Gerhard Malan, some rights reserved (CC BY-NC), uploaded by Gerhard Malan",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/15332403",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A321806-1",
+    "gb": "https://www.gbif.org/species/3191008",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P03",
+    "name": "圓葉毛氈苔",
+    "scientific_name": "Drosera rotundifolia",
+    "genus": "Drosera",
+    "family": "Droseraceae",
+    "trap_type": "黏附",
+    "biome": "溫帶",
+    "area": "北半球溫帶與亞寒帶、民答那峨及新幾內亞西部",
+    "author": "(c) Sora Kataoka, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/774143565",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A319182-2",
+    "gb": "https://www.gbif.org/species/3191030",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P04",
+    "name": "匙葉毛氈苔",
+    "scientific_name": "Drosera spatulata",
+    "genus": "Drosera",
+    "family": "Droseraceae",
+    "trap_type": "黏附",
+    "biome": "溫帶",
+    "area": "中國東南部至日本及紐西蘭",
+    "author": "(c) landy46, some rights reserved (CC BY-NC), uploaded by landy46",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/50913938",
+    "kew": "https://powo.science.kew.org/taxon/321972-1",
+    "gb": "https://www.gbif.org/species/3191227",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P05",
+    "name": "小毛氈苔",
+    "scientific_name": "Drosera burmannii",
+    "spelling": "Kew 採 Drosera burmanni Vahl，GBIF 配對為 Drosera burmannii。兩種拼法在本圖鑑合併為一筆，正式名稱待審。",
+    "genus": "Drosera",
+    "family": "Droseraceae",
+    "trap_type": "黏附",
+    "biome": "待核",
+    "area": "亞洲熱帶與亞熱帶、臺灣及澳洲等地",
+    "author": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
+    "license": "cc-by-sa",
+    "photo": "https://www.inaturalist.org/photos/773455917",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A321803-1",
+    "gb": "https://www.gbif.org/species/3191153",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P06",
+    "name": "長葉毛氈苔",
+    "scientific_name": "Drosera indica",
+    "genus": "Drosera",
+    "family": "Droseraceae",
+    "trap_type": "黏附",
+    "biome": "季節性乾燥熱帶",
+    "area": "非洲熱帶及南部、馬達加斯加與亞洲熱帶及亞熱帶",
+    "author": "(c) Siddarth Machado, some rights reserved (CC BY), uploaded by Siddarth Machado",
+    "license": "cc-by",
+    "photo": "https://www.inaturalist.org/photos/47766654",
+    "kew": "https://powo.science.kew.org/taxon/321866-1",
+    "gb": "https://www.gbif.org/species/3190722",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P07",
+    "name": "叉葉毛氈苔",
+    "scientific_name": "Drosera binata",
+    "genus": "Drosera",
+    "family": "Droseraceae",
+    "trap_type": "黏附",
+    "biome": "亞熱帶",
+    "area": "澳洲南部及東部、紐西蘭與查塔姆群島",
+    "author": "(c) Thilo Krueger, some rights reserved (CC BY-NC), uploaded by Thilo Krueger",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/353269040",
+    "kew": "https://powo.science.kew.org/taxon/321796-1",
+    "gb": "https://www.gbif.org/species/3191053",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P08",
+    "name": "愛麗絲毛氈苔",
+    "scientific_name": "Drosera aliciae",
+    "genus": "Drosera",
+    "family": "Droseraceae",
+    "trap_type": "黏附",
+    "biome": "亞熱帶",
+    "area": "南非開普地區",
+    "author": "(c) Nicola van Berkel, some rights reserved (CC BY-SA), uploaded by Nicola van Berkel",
+    "license": "cc-by-sa",
+    "photo": "https://www.inaturalist.org/photos/242991883",
+    "kew": "https://powo.science.kew.org/taxon/321775-1",
+    "gb": "https://www.gbif.org/species/3191073",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P09",
+    "name": "阿德雷毛氈苔",
+    "scientific_name": "Drosera adelae",
+    "genus": "Drosera",
+    "family": "Droseraceae",
+    "trap_type": "黏附",
+    "biome": "季節性乾燥熱帶",
+    "area": "澳洲昆士蘭州東北部",
+    "author": "(c) JaguarGozandoSelva, some rights reserved (CC BY-NC), uploaded by JaguarGozandoSelva",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/5371840",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A321769-1",
+    "gb": "https://www.gbif.org/species/3191182",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P10",
+    "name": "翼狀豬籠草",
+    "scientific_name": "Nepenthes alata",
+    "genus": "Nepenthes",
+    "family": "Nepenthaceae",
+    "trap_type": "陷落",
+    "biome": "濕熱帶",
+    "area": "菲律賓呂宋島",
+    "author": "(c) jacobcoman, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/765634571",
+    "kew": "https://powo.science.kew.org/taxon/603644-1",
+    "gb": "https://www.gbif.org/species/3702270",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P11",
+    "name": "小豬籠草",
+    "scientific_name": "Nepenthes gracilis",
+    "genus": "Nepenthes",
+    "family": "Nepenthaceae",
+    "trap_type": "陷落",
+    "biome": "濕熱帶",
+    "area": "中南半島南部至蘇拉威西島中部",
+    "author": "(c) MUHAMMAD HIJJAZ BIN ABDUL RAHIM, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/774143383",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A603714-1",
+    "gb": "https://www.gbif.org/species/3702049",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P12",
+    "name": "蘋果豬籠草",
+    "scientific_name": "Nepenthes ampullaria",
+    "genus": "Nepenthes",
+    "family": "Nepenthaceae",
+    "trap_type": "陷落",
+    "biome": "濕熱帶",
+    "area": "泰國半島至馬來植物區西部、摩鹿加至新幾內亞",
+    "author": "(c) Tomáš Hovorka, some rights reserved (CC BY-NC), uploaded by Tomáš Hovorka",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/258612549",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A603652-1/general-information",
+    "gb": "https://www.gbif.org/species/7167254",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P13",
+    "name": "馬來王豬籠草",
+    "scientific_name": "Nepenthes rajah",
+    "genus": "Nepenthes",
+    "family": "Nepenthaceae",
+    "trap_type": "陷落",
+    "biome": "熱帶山地",
+    "area": "婆羅洲沙巴",
+    "author": "(c) cellvoro, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/769028281",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A603791-1/general-information",
+    "gb": "https://www.gbif.org/species/3702163",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P14",
+    "name": "萊佛士豬籠草",
+    "scientific_name": "Nepenthes rafflesiana",
+    "genus": "Nepenthes",
+    "family": "Nepenthaceae",
+    "trap_type": "陷落",
+    "biome": "濕熱帶",
+    "area": "馬來植物區西部",
+    "author": "(c) MUHAMMAD HIJJAZ BIN ABDUL RAHIM, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/774143058",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A603790-1",
+    "gb": "https://www.gbif.org/species/7167256",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P15",
+    "name": "葫蘆豬籠草",
+    "scientific_name": "Nepenthes ventricosa",
+    "genus": "Nepenthes",
+    "family": "Nepenthaceae",
+    "trap_type": "陷落",
+    "biome": "濕熱帶",
+    "area": "菲律賓呂宋、班乃與錫布延島",
+    "author": "(c) Ivo Antušek, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/1285801",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A603827-1",
+    "gb": "https://www.gbif.org/species/3702158",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P16",
+    "name": "紫瓶子草",
+    "scientific_name": "Sarracenia purpurea",
+    "genus": "Sarracenia",
+    "family": "Sarraceniaceae",
+    "trap_type": "陷落",
+    "biome": "溫帶",
+    "area": "美洲亞寒帶至美國中北部與東部",
+    "author": "(c) Rick Nirschl, some rights reserved (CC BY-NC), uploaded by Rick Nirschl",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/56349988",
+    "kew": "https://powo.science.kew.org/taxon/30030166-2",
+    "gb": "https://www.gbif.org/species/5421389",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P17",
+    "name": "黃瓶子草",
+    "scientific_name": "Sarracenia flava",
+    "genus": "Sarracenia",
+    "family": "Sarraceniaceae",
+    "trap_type": "陷落",
+    "biome": "溫帶",
+    "area": "美國東南部",
+    "author": "(c) Ty Smith, some rights reserved (CC BY-NC), uploaded by Ty Smith",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/140692324",
+    "kew": "https://powo.science.kew.org/taxon/30118747-2",
+    "gb": "https://www.gbif.org/species/5421391",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P18",
+    "name": "白瓶子草",
+    "scientific_name": "Sarracenia leucophylla",
+    "genus": "Sarracenia",
+    "family": "Sarraceniaceae",
+    "trap_type": "陷落",
+    "biome": "亞熱帶",
+    "area": "美國密西西比州東南部至佛羅里達州",
+    "author": "(c) jeremy_hardin, some rights reserved (CC BY-NC), uploaded by jeremy_hardin",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/7702650",
+    "kew": "https://powo.science.kew.org/taxon/790149-1",
+    "gb": "https://www.gbif.org/species/5421380",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P19",
+    "name": "小瓶子草",
+    "scientific_name": "Sarracenia minor",
+    "genus": "Sarracenia",
+    "family": "Sarraceniaceae",
+    "trap_type": "陷落",
+    "biome": "亞熱帶",
+    "area": "美國北卡羅來納州東南部至佛羅里達州",
+    "author": "(c) Mary Keim, some rights reserved (CC BY-NC-SA)",
+    "license": "cc-by-nc-sa",
+    "photo": "https://www.inaturalist.org/photos/84248553",
+    "kew": "https://powo.science.kew.org/taxon/790158-1",
+    "gb": "https://www.gbif.org/species/5421383",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P20",
+    "name": "莫蘭捕蟲堇",
+    "scientific_name": "Pinguicula moranensis",
+    "genus": "Pinguicula",
+    "family": "Lentibulariaceae",
+    "trap_type": "黏附",
+    "biome": "亞熱帶",
+    "area": "墨西哥至宏都拉斯",
+    "author": "(c) Fabelfroh, some rights reserved (CC BY-SA)",
+    "license": "cc-by-sa",
+    "photo": "https://www.inaturalist.org/photos/1636271",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A526491-1/general-information",
+    "gb": "https://www.gbif.org/species/7297919",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P21",
+    "name": "普通捕蟲堇",
+    "scientific_name": "Pinguicula vulgaris",
+    "genus": "Pinguicula",
+    "family": "Lentibulariaceae",
+    "trap_type": "黏附",
+    "biome": "亞高山或亞寒帶",
+    "area": "歐洲至西伯利亞、美洲亞寒帶至美國中北部及東北部",
+    "author": "(c) Kristof Zyskowski, some rights reserved (CC BY), uploaded by Kristof Zyskowski",
+    "license": "cc-by",
+    "photo": "https://www.inaturalist.org/photos/138240565",
+    "kew": "https://powo.science.kew.org/taxon/526527-1",
+    "gb": "https://www.gbif.org/species/5415065",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P22",
+    "name": "巨大捕蟲堇",
+    "scientific_name": "Pinguicula gigantea",
+    "genus": "Pinguicula",
+    "family": "Lentibulariaceae",
+    "trap_type": "黏附",
+    "biome": "亞熱帶",
+    "area": "墨西哥瓦哈卡州",
+    "author": "(c) Rafael Silva, some rights reserved (CC BY-SA)",
+    "license": "cc-by-sa",
+    "photo": "https://www.inaturalist.org/photos/755014208",
+    "kew": "https://powo.science.kew.org/taxon/300867-2",
+    "gb": "https://www.gbif.org/species/5667777",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P23",
+    "name": "普通狸藻",
+    "scientific_name": "Utricularia vulgaris",
+    "genus": "Utricularia",
+    "family": "Lentibulariaceae",
+    "trap_type": "吸入",
+    "biome": "溫帶",
+    "area": "歐洲至西伯利亞和西藏、非洲西北部",
+    "author": "(c) laisafiavi, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/774125380",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A527199-1",
+    "gb": "https://www.gbif.org/species/3172427",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P24",
+    "name": "絲葉狸藻",
+    "scientific_name": "Utricularia gibba",
+    "genus": "Utricularia",
+    "family": "Lentibulariaceae",
+    "trap_type": "吸入",
+    "biome": "亞熱帶",
+    "area": "舊世界熱帶及亞熱帶、美洲",
+    "author": "(c) 李貓樹, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/773794364",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A526777-1",
+    "gb": "https://www.gbif.org/species/3172407",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P25",
+    "name": "小白兔狸藻",
+    "scientific_name": "Utricularia sandersonii",
+    "genus": "Utricularia",
+    "family": "Lentibulariaceae",
+    "trap_type": "吸入",
+    "biome": "亞熱帶",
+    "area": "南非東開普至夸祖魯納塔爾北部",
+    "author": "(c) R. Tanaka, some rights reserved (CC BY-NC-SA)",
+    "license": "cc-by-nc-sa",
+    "photo": "https://www.inaturalist.org/photos/79463",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A527080-1",
+    "gb": "https://www.gbif.org/species/4088290",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P26",
+    "name": "垂花太陽瓶子草",
+    "scientific_name": "Heliamphora nutans",
+    "genus": "Heliamphora",
+    "family": "Sarraceniaceae",
+    "trap_type": "陷落",
+    "biome": "濕熱帶",
+    "area": "委內瑞拉玻利瓦州至蓋亞那及巴西北部",
+    "author": "(c) robinsoncabrera, some rights reserved (CC BY-NC)",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/766120527",
+    "kew": "https://powo.science.kew.org/taxon/790110-1",
+    "gb": "https://www.gbif.org/species/3768755",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P27",
+    "name": "眼鏡蛇瓶子草",
+    "scientific_name": "Darlingtonia californica",
+    "genus": "Darlingtonia",
+    "family": "Sarraceniaceae",
+    "trap_type": "陷落",
+    "biome": "溫帶",
+    "area": "美國奧勒岡州西南部至加州北部",
+    "author": "(c) Jordan Collins, some rights reserved (CC BY-NC), uploaded by Jordan Collins",
+    "license": "cc-by-nc",
+    "photo": "https://www.inaturalist.org/photos/308332526",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A76771-2",
+    "gb": "https://www.gbif.org/species/5939805",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P28",
+    "name": "土瓶草",
+    "scientific_name": "Cephalotus follicularis",
+    "genus": "Cephalotus",
+    "family": "Cephalotaceae",
+    "trap_type": "陷落",
+    "biome": "亞熱帶",
+    "area": "西澳州西南部",
+    "author": "(c) Joey Santore, some rights reserved (CC BY), uploaded by Joey Santore",
+    "license": "cc-by",
+    "photo": "https://www.inaturalist.org/photos/53613144",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A790476-1",
+    "gb": "https://www.gbif.org/species/5576485",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P29",
+    "name": "金黃螺旋狸藻",
+    "scientific_name": "Genlisea aurea",
+    "genus": "Genlisea",
+    "family": "Lentibulariaceae",
+    "trap_type": "導向",
+    "biome": "季節性乾燥熱帶",
+    "area": "巴西",
+    "author": "(c) william_hoyer, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "photo": "https://www.inaturalist.org/photos/40812687",
+    "kew": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A526340-1",
+    "gb": "https://www.gbif.org/species/4087388",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  },
+  {
+    "id": "P30",
+    "name": "貉藻",
+    "scientific_name": "Aldrovanda vesiculosa",
+    "genus": "Aldrovanda",
+    "family": "Droseraceae",
+    "trap_type": "夾合",
+    "biome": "亞熱帶",
+    "area": "歐亞非部分地區至澳洲",
+    "author": "(c) Arthur Chapman, some rights reserved (CC BY-NC-SA)",
+    "license": "cc-by-nc-sa",
+    "photo": "https://www.inaturalist.org/photos/77773",
+    "kew": "https://powo.science.kew.org/taxon/321755-1",
+    "gb": "https://www.gbif.org/species/3190715",
+    "conservation_lookup": "https://www.iucnredlist.org/search",
+    "refs": [
+      {
+        "id": "R05",
+        "url": "https://doi.org/10.1111/nph.70229",
+        "title": "How the diversity in digestion in carnivorous plants may have evolved"
+      },
+      {
+        "id": "R07",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389183/",
+        "title": "Recent ecophysiological biochemical and evolutional insights"
+      }
+    ]
+  }
+]

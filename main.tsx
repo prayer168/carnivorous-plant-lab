@@ -1,3 +1,4 @@
+import { Learning, journey } from "./learning";
 import { Station } from "./station";
 import sundew from "./sundew.png";
 import React, { useState as state, useEffect } from "react";
@@ -33,9 +34,9 @@ import "./style.css";
 import { Mechanism, type Trial } from "./mechanism";
 declare const TEACHER: boolean;
 const names = [
-  "計畫首頁",
-  "期中報告",
-  "教師社群",
+  TEACHER ? "計畫首頁" : "學習首頁",
+  TEACHER ? "期中報告" : "探究路線",
+  TEACHER ? "教師社群" : "教師共備",
   "世界食蟲植物圖鑑",
   "3D 捕蟲機制",
   "栽培指南",
@@ -43,8 +44,8 @@ const names = [
   "AI-SIM 智慧栽培",
   "學生自主學習",
   "教材資源庫",
-  "研究成果",
-  "文獻與管理",
+  TEACHER ? "研究成果" : "證據判讀挑戰",
+  TEACHER ? "文獻與管理" : "文獻與延伸閱讀",
 ];
 const icons = [
   House,
@@ -270,16 +271,16 @@ function Home() {
           </h1>
           <p>食蟲植物如何在貧瘠環境中生存？</p>
           <a className="btn" href="#m02">
-            閱讀期中報告 <ArrowRight />
+            {TEACHER ? "閱讀期中報告" : "開始七步探究"} <ArrowRight />
           </a>
         </div>
       </section>
       <div className="heading">
-        <h2>探索計畫</h2>
+        <h2>{TEACHER ? "探索計畫" : "今天想探索什麼？"}</h2>
         <small>南科實中國小部</small>
       </div>
       <div className="cards">
-        {[2, 3, 9].map((n, i) => {
+        {(TEACHER ? [2, 3, 9] : [4, 5, 10]).map((n, i) => {
           const Icon = icons[n - 1];
           return (
             <a key={n} href={href(n)}>
@@ -288,13 +289,17 @@ function Home() {
               </span>
               <ArrowUpRight />
               <h3>{names[n - 1]}</h3>
-              {
-                [
-                  "查看研究方法與執行進度",
-                  "了解教師共備與研習規劃",
-                  "寫下預測、觀察與發現",
-                ][i]
-              }
+              {TEACHER
+                ? [
+                    "查看研究方法與執行進度",
+                    "了解教師共備與研習規劃",
+                    "寫下預測、觀察與發現",
+                  ][i]
+                : [
+                    "比較 30 種植物的捕蟲構造",
+                    "旋轉六個模型，試試八項模擬",
+                    "挑選 12 份探究活動單",
+                  ][i]}
             </a>
           );
         })}
@@ -317,22 +322,26 @@ function Home() {
           科學探究
         </a>
       </div>
-      <section className="facts">
-        {[
-          "24 人｜預計參與",
-          "6 組｜協作小組",
-          "36 週｜規劃課程",
-          "40 分鐘｜每次課程",
-        ].map((x) => (
-          <div key={x}>
-            <strong>{x.split("｜")[0]}</strong>
-            {x.split("｜")[1]}
-          </div>
-        ))}
-      </section>
+      {TEACHER && (
+        <section className="facts">
+          {[
+            "24 人｜預計參與",
+            "6 組｜協作小組",
+            "36 週｜規劃課程",
+            "40 分鐘｜每次課程",
+          ].map((x) => (
+            <div key={x}>
+              <strong>{x.split("｜")[0]}</strong>
+              {x.split("｜")[1]}
+            </div>
+          ))}
+        </section>
+      )}
       <small>
-        計畫期間　2026.08.01 — 2027.07.31　·　規劃資料取自 plan.json　·　AI
-        插畫僅供示意
+        {TEACHER && (
+          <>計畫期間　2026.08.01 — 2027.07.31　·　規劃資料取自 plan.json　·　</>
+        )}
+        AI 插畫僅供示意
       </small>
     </>
   );
@@ -428,7 +437,16 @@ function Report(props: Props) {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [slide]);
-  const pages = report(d);
+  const pages = TEACHER
+    ? report(d)
+    : journey.map(([title, content]) => ({
+        title,
+        content,
+        metrics: undefined,
+        note: "",
+        source: "",
+        evidence: [],
+      }));
   return (
     <div className={slide >= 0 ? "show" : ""}>
       <div className="tools bar">
@@ -442,20 +460,22 @@ function Report(props: Props) {
               <Printer />
               列印 A4
             </button>
-            <button
-              onClick={() =>
-                save("期中報告-" + d.date, {
-                  project: 84,
-                  version: d.version || missing,
-                  cutoff: d.date,
-                  status: "草稿，需人工核對",
-                  pages,
-                })
-              }
-            >
-              <Download />
-              報告快照
-            </button>
+            {TEACHER && (
+              <button
+                onClick={() =>
+                  save("期中報告-" + d.date, {
+                    project: 84,
+                    version: d.version || missing,
+                    cutoff: d.date,
+                    status: "草稿，需人工核對",
+                    pages,
+                  })
+                }
+              >
+                <Download />
+                報告快照
+              </button>
+            )}
           </>
         ) : (
           <>
@@ -472,9 +492,11 @@ function Report(props: Props) {
       </div>
       {slide < 0 && TEACHER && <Editor {...props} />}
       <strong>南科實中國小部　·　115 科教計畫 084　食蟲植物科學探究</strong>
-      <p>
-        截止 {d.date}　·　{d.version || missing}　·　草稿，匯出後請人工核對
-      </p>
+      {TEACHER && (
+        <p>
+          截止 {d.date}　·　{d.version || missing}　·　草稿，匯出後請人工核對
+        </p>
+      )}
       {pages.map(
         (x, i) =>
           (slide < 0 || i === slide) && (
@@ -504,11 +526,15 @@ function Report(props: Props) {
                 </table>
               )}
               <p>{x.content}</p>
-              {x.note && <p>教師草稿｜{x.note}</p>}
-              <small>
-                依據　{x.source}　／　證據　
-                {x.evidence.join("、") || "待補，尚未核對"}
-              </small>
+              {TEACHER && x.note && <p>教師草稿｜{x.note}</p>}
+              {TEACHER ? (
+                <small>
+                  依據　{x.source}　／　證據　
+                  {x.evidence.join("、") || "待補，尚未核對"}
+                </small>
+              ) : (
+                <a href={href(journey[i][2])}>{names[journey[i][2] - 1]} →</a>
+              )}
             </article>
           ),
       )}
@@ -742,7 +768,7 @@ function Registry({ d, update }: Props) {
 
 function Other({ n, d, update }: Props & { n: number }) {
   const [word, set] = state("");
-  if (n === 3 || n === 10)
+  if (TEACHER && (n === 3 || n === 10))
     return (
       <>
         {TEACHER ? (
@@ -791,7 +817,7 @@ function Other({ n, d, update }: Props & { n: number }) {
         )}
       </>
     );
-  if (n === 12)
+  if (TEACHER && n === 12)
     return (
       <>
         {TEACHER && <Registry d={d} update={update} />}
@@ -859,7 +885,7 @@ function Other({ n, d, update }: Props & { n: number }) {
         </section>
       </>
     );
-  if (n === 11)
+  if (TEACHER && n === 11)
     return (
       <>
         <p>研究成果待核對。目標出席率 80%、組週完整率 85%、有效配對 20 人。</p>
@@ -932,7 +958,9 @@ function App() {
                 {[0, 3, 8].includes(i) && (
                   <small>
                     {i === 0
-                      ? "計畫總覽"
+                      ? TEACHER
+                        ? "計畫總覽"
+                        : "學習導覽"
                       : i === 3
                         ? "植物實驗室"
                         : "學習與研究"}
@@ -950,15 +978,17 @@ function App() {
             );
           })}
         </nav>
-        <a className="hold" href="#m12">
-          <ClipboardCheck size={19} />
-          待核對清單　10
-        </a>
+        {TEACHER && (
+          <a className="hold" href="#m12">
+            <ClipboardCheck size={19} />
+            待核對清單　10
+          </a>
+        )}
       </aside>
       <main>
         <div className="top">
           <span>南科實中國小部　 /　 {names[n - 1]}</span>
-          <b>{TEACHER ? "教師工作版 · 離線" : "公開預覽版"}</b>
+          <b>{TEACHER ? "教師工作版 · 離線" : "公開教材版"}</b>
         </div>
         {TEACHER && [2, 3, 10, 12].includes(n) && (
           <div className="notice tools">
@@ -971,6 +1001,18 @@ function App() {
           <Home />
         ) : n === 2 ? (
           <Report d={d} update={update} />
+        ) : n === 10 || (!TEACHER && [3, 11, 12].includes(n)) ? (
+          <>
+            <Learning
+              key={n}
+              page={n}
+              start={(index) => {
+                begin({ plant: "", index });
+                location.hash = href(7);
+              }}
+            />
+            {TEACHER && n === 10 && <Other n={n} d={d} update={update} />}
+          </>
         ) : n === 4 ? (
           <Atlas
             view={(i) => {
@@ -1004,7 +1046,8 @@ function App() {
           </div>
         )}
         <footer>
-          115 科教計畫 084　·　Stage F · 1.0　·　<a href="#m12">10 項待核對</a>
+          115 科教計畫 084　·　教材 1.1　·　
+          <a href="#m12">{TEACHER ? "10 項待核對" : "文獻與延伸閱讀"}</a>
         </footer>
       </main>
     </>

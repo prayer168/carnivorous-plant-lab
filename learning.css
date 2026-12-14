@@ -1,0 +1,50 @@
+.lessonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
+  margin-block: 24px;
+}
+.lessonGrid .lessonCard {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-top: 4px solid #487e66;
+}
+.lessonCard:nth-child(3n + 2) {
+  border-color: #b97545;
+}
+.lessonCard:nth-child(3n) {
+  border-color: #9b4e5a;
+}
+.lessonCard h3 {
+  margin: 8px 0 0;
+}
+.lessonCard .bar {
+  margin-top: auto;
+  gap: 6px;
+}
+.lessonCard button {
+  padding: 9px 12px;
+  font-size: 15px;
+}
+.lessonCard button + button,
+.challenge button[aria-pressed="false"] {
+  background: #eef4e9;
+  color: #214738;
+}
+.challenge button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-block: 8px;
+  white-space: normal;
+}
+.challenge button[aria-pressed="true"] {
+  background: #20523f;
+  color: white;
+}
+.challenge button:focus-visible,
+.lessonCard button:focus-visible {
+  outline: 3px solid #c57728;
+  outline-offset: 2px;
+}

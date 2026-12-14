@@ -12,11 +12,14 @@ try {
     if (pub)
       for (const x of [
         "private_pending",
-        "inaturalist.org/photos/",
-        "powo.science.kew.org/taxon/",
+        "下載私人備份",
+        "私人證據庫",
         "genus_level_provisional",
         "docs.google",
         "簽到原件",
+        "期中報告",
+        "教師草稿",
+        "原計畫附件與核定函",
       ])
         assert(!fs.readFileSync(file, "utf8").includes(x), x);
     const page = await browser.newPage({

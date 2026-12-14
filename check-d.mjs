@@ -76,7 +76,7 @@ async function run(fallback) {
     const download = p.waitForEvent("download");
     await click("下載模擬 CSV");
     assert((await download).suggestedFilename().endsWith(".csv"));
-    if (teacher) {
+    {
       await click("帶入模擬學習單 →");
       await p.waitForSelector(".work");
       assert.equal(await l(".record").count(), 3);

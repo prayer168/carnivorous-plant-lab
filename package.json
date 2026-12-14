@@ -9,6 +9,7 @@
     "models": "node models.mjs",
     "test:3d": "node check-d.mjs",
     "test:station": "node check-e.mjs",
+    "test:learning": "node check-learning.mjs",
     "test:final": "node check-f.mjs",
     "test:physics": "node test-physics.mjs"
   },

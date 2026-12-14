@@ -1,0 +1,62 @@
+[
+  {
+    "name": "捕蠅草",
+    "tip": "葉內側的感應毛受到碰觸可產生電訊號。模型把訊號累積簡化成兩次輸入。若把兩次輸入拉得更開，結果會如何？",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26804557/",
+    "labels": [
+      "感應毛",
+      "葉瓣",
+      "鉸鏈"
+    ]
+  },
+  {
+    "name": "豬籠草",
+    "tip": "部分豬籠草的唇緣濕潤時會形成水膜，讓昆蟲較難抓牢。注意金球經過唇緣時，籠蓋有沒有合上？",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2819508/",
+    "labels": [
+      "籠蓋",
+      "唇緣",
+      "內壁",
+      "液面"
+    ]
+  },
+  {
+    "name": "毛氈苔",
+    "tip": "腺毛分泌的黏液能留住小型獵物。觀察金球停下與腺毛彎曲，哪件事先發生？",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/carnivorous-plants/",
+    "labels": [
+      "腺毛",
+      "黏液",
+      "葉片"
+    ]
+  },
+  {
+    "name": "瓶子草",
+    "tip": "管狀葉形成陷阱。比較入口與底部，金球進入時需要兩片葉子合起來嗎？",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/carnivorous-plants/",
+    "labels": [
+      "管狀葉",
+      "入口",
+      "內壁"
+    ]
+  },
+  {
+    "name": "狸藻",
+    "tip": "水生狸藻的囊內壓力可低於外部水壓。囊門打開時，水流把小型獵物帶入。壓力差是狀態，圖中的標記只指示囊內區域。",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3329349/",
+    "labels": [
+      "捕蟲囊",
+      "囊門",
+      "壓力差"
+    ]
+  },
+  {
+    "name": "捕蟲堇",
+    "tip": "葉面腺體分泌黏液。比較毛氈苔與捕蟲堇，哪個模型的黏液更靠近葉面？葉緣抬起僅為動作示意。",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/carnivorous-plants/",
+    "labels": [
+      "葉面",
+      "腺體"
+    ]
+  }
+]

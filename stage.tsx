@@ -110,7 +110,7 @@ export function Atlas({
   return (
     <div className="atlas">
       <p>
-        教師審閱用 ·
+        觀察教材 · 照片與分類仍待專業複核。
         中文名稱為檢索暫名，捕蟲方式依類群初分。選兩種植物，並排觀察它們的差異。
       </p>
       <div className="filters">
@@ -197,7 +197,7 @@ export function Atlas({
         ))}
       </div>
       <details>
-        <summary>全部影像來源與授權</summary>
+        <summary>全部影像來源與授權（含 NC 者限非商業使用）</summary>
         {atlas.map((p) => (
           <p key={p.id}>
             {p.id} {link(p.photo, p.name)} {p.author}
@@ -257,7 +257,7 @@ export function Atlas({
                 <summary>查核資料與延伸閱讀</summary>2026-12-13 查詢。GBIF
                 精確配對，中文名、異名、微棲地、光溫水與介質需求、保育等級及評估年份待核。
                 {link(p.conservation_lookup, "IUCN")}
-                <p>交付包文獻索引，非逐種佐證</p>
+                <p>延伸閱讀，請另查各物種的研究</p>
                 {p.refs.map((r) => (
                   <p key={r.id}>{link(r.url, r.id + " " + r.title)}</p>
                 ))}
@@ -347,7 +347,12 @@ function issue(r: string[], i: number) {
   if (!r[3].trim()) return "請填條件";
   if (!v) return r[7].trim() ? "缺測" : "請填數值或缺測原因";
   if (r[7].trim()) return "數值和缺測原因請擇一";
-  if (i !== 8 && !Number.isFinite(n)) return "請填數字";
+  if (
+    i !== 8 &&
+    (!Number.isFinite(n) ||
+      !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v))
+  )
+    return "請填數字";
   if (i === 6 && n !== 0 && n !== 1) return "限 0 或 1";
   if ((i === 0 || i === 5) && (!Number.isInteger(n) || n < 0))
     return "請填非負整數";
@@ -583,7 +588,7 @@ export function Inquiry({ initial }: { initial: import("./mechanism").Trial }) {
   if (!active)
     return (
       <>
-        <p>高年級　·　每組 4 人　·　40 分鐘啟動　·　教師試教前草案</p>
+        <p>高年級　·　每組 4 人　·　40 分鐘啟動　·　教學試用版</p>
         <div className="bar">
           <button
             onClick={() => {
