@@ -70,7 +70,7 @@ async function run(fallback) {
         "simulation " + j,
       );
       await click("記錄本次結果");
-      assert.equal(await l(".history div").count(), j === 7 ? 3 : 1);
+      assert.equal(await l(".history div").count(), [4, 7].includes(j) ? 3 : 1);
       if (j === 7) await p.screenshot({ path: "test-sim.png" });
     }
     const download = p.waitForEvent("download");

@@ -124,29 +124,41 @@ for (let id = 0; id < 6; id++) {
           s * 1.03 * S(a) * v,
         ];
       };
-      skin(
+      const blade = skin(
         leaf,
         fn,
         (u, v) =>
           blend(
             0xb52d46,
             0xc3db45,
-            Math.pow(v, 5) + 0.12 * S(45 * u) + 0.19 * (1 - S(P * u)),
+            Math.pow(v, 5) +
+              0.12 * S(45 * u) +
+              0.23 * Math.pow(Math.max(0, C(20 * P * u + 1.5 * v)), 12) +
+              0.19 * (1 - S(P * u)),
           ),
         56,
         20,
       );
-      for (let i = 1; i < 10; i++)
-        line(
-          leaf,
-          [0.07, 0.4, 0.75, 0.96].map((v) => {
-            let a = fn(i / 10 + 0.012 * v, v);
-            a[1] += 0.005;
-            return a;
-          }),
-          0.006,
-          mat(0xd98157),
-        );
+      // Curvature change about the midrib. Keep the boundary fixed for marginal teeth.
+      blade.name = "surface" + leaf.name;
+      const g = blade.geometry,
+        positions = g.attributes.position,
+        delta = [];
+      for (let k = 0; k < positions.count; k++) {
+        const u = (k % 57) / 56,
+          v = Math.floor(k / 57) / 20;
+        delta.push(0, -0.085 * S(P * u) * S(P * v), 0);
+      }
+      g.morphTargetsRelative = true;
+      g.morphAttributes.position = [new T.Float32BufferAttribute(delta, 3)];
+      blade.updateMorphTargets();
+      tracks.push(
+        new T.NumberKeyframeTrack(
+          blade.name + ".morphTargetInfluences",
+          [0, 0.49, 0.54, 0.61, 0.68, 1],
+          [0, 0, 0.18, 1, 0.72, 0.72],
+        ),
+      );
       for (let i = 1; i <= 17; i++) {
         let u = (i + (s === 1 ? 0.23 : -0.23)) / 18;
         const [x, y, z] = fn(u, 1),
@@ -176,6 +188,8 @@ for (let id = 0; id < 6; id++) {
       animate(leaf, "rotation", [
         [0, -s * 0.48, 0, 0],
         [0.46, -s * 0.48, 0, 0],
+        [0.51, -s * 0.53, 0, 0],
+        [0.6, -s * 1.31, 0, 0],
         [0.66, -s * 1.47, 0, 0],
         [1, -s * 1.47, 0, 0],
       ]);
@@ -281,13 +295,67 @@ for (let id = 0; id < 6; id++) {
       pin(2, wall(0.49, 0.73));
       pin(3, [0.23, -0.74, 0]);
     }
+    // Fixed release from the inner rim, then constant acceleration to fluid contact.
+    const r = radius(1),
+      startX = r - 0.17;
+    const fall = Array.from({ length: 31 }, (_, k) => {
+      const t = k / 30;
+      const y = 1.055 - 1.665 * t * t;
+      const x = Math.min(
+        startX * (1 - t),
+        radius(Math.max(0, Math.min(1, (y + 1.65) / 2.53))) - 0.15,
+      );
+      return [0.36 + 0.49 * t, x, y, 0];
+    });
     animate(point, "position", [
-      [0, 0.75, 1.26, 0.13],
-      [0.35, radius(1) - 0.04, 1.04, 0.09],
-      [0.57, 0.21, 0.72, 0.05],
-      [0.85, 0.07, -0.65, 0.02],
-      [1, 0.07, -0.65, 0.02],
+      [0, r + 0.24, 1.28, 0.03],
+      [0.2, r, 1.09, 0],
+      ...fall,
+      [0.9, 0, -0.68, 0],
+      [0.97, 0, -0.65, 0],
+      [1, 0, -0.65, 0],
     ]);
+    for (let k = 0; k < 18; k++) {
+      const u = k / 18;
+      line(
+        root,
+        [0.06, 0.23, 0.48, 0.72, 0.88, 0.99].map((v) =>
+          wall(u + 0.006 * S(5 * v), v, 0.005),
+        ),
+        tube ? 0.006 : 0.004,
+        mat(tube ? 0xa34c43 : 0xb9ac59),
+      );
+      if (tube)
+        for (const v of [0.72, 0.8, 0.88]) {
+          const a = wall(u, v, -0.04);
+          line(
+            root,
+            [
+              a,
+              [a[0] * 0.95, a[1] - 0.04, a[2] * 0.95],
+              [a[0] * 0.91, a[1] - 0.1, a[2] * 0.91],
+            ],
+            0.006,
+            lime,
+          );
+        }
+    }
+    if (!tube)
+      for (const u of [0.19, 0.31]) {
+        for (let j = 0; j < 15; j++) {
+          const a = wall(u, 0.22 + j * 0.046, 0.025);
+          line(
+            root,
+            [
+              a,
+              [a[0] * 1.08, a[1] + 0.025, a[2] * 1.09],
+              [a[0] * 1.11, a[1] + 0.05, a[2] * 1.12],
+            ],
+            0.009,
+            lime,
+          );
+        }
+      }
   }
   if (id === 2 || id === 5) {
     const low = id === 5;
@@ -349,7 +417,25 @@ for (let id = 0; id < 6; id++) {
           v = Math.sqrt((k + 1) / (low ? 19 : 104)) * 0.99;
         const xyz = shape(u, v);
         if (low) {
-          ball(leaf, [xyz[0], xyz[1] + 0.031, xyz[2]], 0.03, dew);
+          const tall = k % 3 === 0;
+          if (tall)
+            line(
+              leaf,
+              [
+                xyz,
+                [xyz[0], xyz[1] + 0.035, xyz[2]],
+                [xyz[0], xyz[1] + 0.066, xyz[2]],
+              ],
+              0.009,
+              lime,
+            );
+          ball(
+            leaf,
+            [xyz[0], xyz[1] + (tall ? 0.07 : 0.012), xyz[2]],
+            tall ? 0.022 : 0.016,
+            mat(0xdd9524),
+          );
+          if (tall) ball(leaf, [xyz[0], xyz[1] + 0.09, xyz[2]], 0.027, dew);
           continue;
         }
         const hair = group("hair" + k, xyz, leaf),
@@ -367,10 +453,14 @@ for (let id = 0; id < 6; id++) {
         ball(hair, [0, h, 0], 0.042, red);
         ball(hair, [0, h + 0.032, 0], 0.056, dew);
         const angle = 0.14 + 0.64 * v ** 3;
+        const distance = Math.hypot(xyz[0], xyz[2] - 0.34);
+        const delay = 0.32 + 0.32 * distance;
+        const tilt = 1.05 * Math.exp(-distance * distance * 0.85) - 0.18;
+        const aim = Math.atan2(xyz[2] - 0.34, xyz[0]);
         animate(hair, "rotation", [
           [0, angle * S(tau * u), 0, -angle * C(tau * u)],
-          [0.25, angle * S(tau * u), 0, -angle * C(tau * u)],
-          [1, -0.94 * S(tau * u), 0, 0.94 * C(tau * u)],
+          [delay, angle * S(tau * u), 0, -angle * C(tau * u)],
+          [1, -tilt * S(aim), 0, tilt * C(aim)],
         ]);
         if (k === 82) pin(0, [0, h * 0.53, 0], hair);
         if (k === 94) pin(1, [0, h + 0.032, 0], hair);
@@ -441,12 +531,39 @@ for (let id = 0; id < 6; id++) {
           0.021,
           green,
         );
+    for (let j = 0; j < 11; j++) {
+      const a = (tau * j) / 11,
+        z = 0.24 * S(a),
+        y = 0.05 + 0.23 * C(a);
+      const water = ball(
+        root,
+        [1.7, y, z],
+        [0.062, 0.019, 0.019],
+        mat(0x247aa0),
+        "flow" + j,
+      );
+      animate(water, "position", [
+        [0, 1.68, y, z],
+        [0.47 + j * 0.004, 1.68, y, z],
+        [0.58, 1, y * 0.55, z * 0.72],
+        [0.72, -0.32, y, z],
+        [1, -0.32, y, z],
+      ]);
+      animate(water, "scale", [
+        [0, 0, 0, 0],
+        [0.43, 0, 0, 0],
+        [0.51, 0.095, 0.024, 0.024],
+        [0.68, 0.07, 0.018, 0.018],
+        [0.74, 0, 0, 0],
+        [1, 0, 0, 0],
+      ]);
+    }
     pin(0, [-0.96, 0.6, 0.32]);
     pin(1, [0, -0.44, 0], door);
     pin(2, [-0.14, -0.42, 0]);
     animate(point, "position", [
       [0, 1.75, 0.22, 0],
-      [0.41, 1.19, 0.13, 0],
+      [0.49, 1.19, 0.13, 0],
       [0.64, -0.27, 0, 0],
       [1, -0.49, -0.2, 0.14],
     ]);

@@ -1,0 +1,188 @@
+.station {
+  color: #173e32;
+}
+.station:fullscreen {
+  background: #fafaf6;
+  overflow: auto;
+  padding: 3vw;
+}
+.statusline,
+.stationgrid,
+.meter button,
+.upload {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.statusline {
+  background: #e8efe2;
+  padding: 12px 16px;
+  border-radius: 14px;
+  flex-wrap: wrap;
+}
+.statusline button {
+  margin-left: auto;
+}
+.stationgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(290px, 1fr);
+  align-items: stretch;
+}
+.rack,
+.meter {
+  background: white;
+  border: 1px solid #d8e0d1;
+  border-radius: 18px;
+  padding: 18px;
+  min-width: 0;
+}
+.rack {
+  background: linear-gradient(145deg, #faf9f1, #e6ede3);
+}
+.rack svg {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+.rack .switches button {
+  padding: 7px 10px;
+}
+.bay {
+  cursor: pointer;
+}
+.bay:hover .frame,
+.bay:focus .frame {
+  stroke: #983442;
+  fill: #fffee6;
+}
+.meter button {
+  background: #f4f6ef;
+  color: inherit;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 8px;
+  border: 1px solid transparent;
+  padding: 10px 12px;
+  flex-wrap: wrap;
+}
+.meter button[aria-pressed="true"] {
+  border-color: #396a53;
+  background: #e2efdf;
+}
+.meter button small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+}
+.meter button strong {
+  font-size: 20px;
+}
+.station .upload {
+  position: relative;
+  overflow: hidden;
+  background: #173e32;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.upload:focus-within {
+  outline: 3px solid orange;
+}
+.upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.readtable {
+  overflow: auto;
+  max-height: 420px;
+  white-space: nowrap;
+}
+.station input[type="range"] {
+  accent-color: #173e32;
+  padding: 0;
+}
+.station details {
+  margin: 12px 0;
+}
+.station .panel {
+  min-width: 0;
+}
+.station textarea[readonly] {
+  background: #eff2ea;
+}
+.station #plantphotos img {
+  max-width: 250px;
+  width: 100%;
+}
+.station form {
+  margin-top: 16px;
+}
+.station form button {
+  margin-bottom: 8px;
+}
+.station .bar button {
+  min-height: 45px;
+}
+.botany {
+  position: relative;
+  overflow: hidden;
+  background: #f6f0e3;
+  border-radius: 18px;
+  margin: 12px 0;
+  padding: 28px 42% 28px 28px;
+}
+.botany img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 40%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, transparent, #000 20%);
+}
+@media (max-width: 1120px) {
+  .stationgrid {
+    grid-template-columns: 1fr;
+  }
+  .rack svg {
+    max-height: 520px;
+  }
+  .meter button {
+    padding: 8px;
+  }
+  .rack,
+  .meter {
+    padding: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .rack {
+    padding: 7px;
+  }
+  .rack .switches button {
+    font-size: 14px;
+    padding: 6px;
+  }
+  .station .panel {
+    padding: 12px;
+  }
+  .statusline {
+    gap: 8px;
+  }
+  .botany {
+    padding: 15px;
+  }
+  .botany img {
+    position: relative;
+    width: 100%;
+    height: 155px;
+    mask-image: none;
+  }
+}

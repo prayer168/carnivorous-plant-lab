@@ -1,0 +1,7 @@
+zone_id,device_id,observed_at,metric,value,unit,source,quality_flag,calibration_ref,sample_id,missing_reason,sensor_id
+Z01,DEMO,2026-10-15T09:00:00+08:00,temperature,24,C,simulated,valid,DEMO,,,T1
+Z01,DEMO,2026-10-15T09:00:00+08:00,humidity,65,%,simulated,valid,DEMO,,,H1
+Z01,DEMO,2026-10-15T09:00:00+08:00,light,3000,lux,simulated,valid,DEMO,,,L1
+Z01,DEMO,2026-10-15T09:00:00+08:00,ph,5.8,pH,simulated,valid,DEMO,S1,,P1
+Z01,DEMO,2026-10-15T09:00:00+08:00,co2,450,ppm,simulated,valid,DEMO,,,C1
+Z01,DEMO,2026-10-15T09:30:00+08:00,temperature,,C,simulated,missing,DEMO,,示範斷線,T1

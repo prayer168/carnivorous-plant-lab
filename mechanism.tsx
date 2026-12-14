@@ -17,7 +17,7 @@ const titles = [
   "日夜環境",
 ];
 const inputs = [
-  "兩次刺激的間隔",
+  "兩次有效訊號的間隔",
   "模型表面",
   "經過時間",
   "觀察類群",
@@ -37,14 +37,14 @@ const options = [
   [],
 ];
 const rules = [
-  "假設模型會保留第一次訊號 5 格。第二次訊號在第 5 格或更早抵達，就讓雙瓣閉合。請勿刺激活體。",
-  "假設乾、濕表面的靜摩擦係數分別為 0.7、0.3。臨界角取係數的反正切，換算成度數。此處只模擬斜面。",
-  "起始角為 0°，每個模型時間格增加 6°，最多到 60°。觀察曲線何時停止上升。",
+  "碰觸次數與電訊號次數可能不同。假設模型保留第一次有效訊號 5 格，單次碰觸也可能產生兩個訊號。第二次訊號在第 5 格或更早抵達，就讓雙瓣閉合。請勿刺激活體。",
+  "假設乾、濕表面的靜摩擦係數分別為 0.7、0.3。臨界角取係數的反正切，換算成度數。圖中箭頭為重力、法向力與摩擦力。超過臨界角時顯示起滑瞬間，動摩擦係數假設為靜摩擦係數的 0.8 倍。",
+  "起始角為 0°，每個模型時間格依 60° × (1 − exp(−格數 ÷ 4)) 接近上限。觀察曲線何時停止上升。",
   "依幾何結構分組。切換類群，比較兩種外型是否可歸在同一組。",
-  "三瓶虛擬水樣的電導度依序設為 15、80、220 µS/cm。比較數值大小，不能用來判斷栽培適用性。",
-  "初始質量皆為 100 g。每格假定分別減少 1、2、3 g，輸出目前質量減去初始質量。",
+  "EC 是電導度，TDS 是總溶解固體，pH 反映酸鹼程度。這裡分別給定，不做固定換算。比較數值大小，不能用來判斷栽培適用性。",
+  "初始質量皆為 100 g。乾介質 60 g 加水 40 g，無補水或排水。每格假定分別蒸發 1、2、3 g，輸出目前質量減去初始質量。",
   "從相同起點計算，三處分別假設每 4、2、3 週新增一片葉。只計完整週期，觀察亮度和葉數是否一定同方向改變。",
-  "用日間正弦曲線示範變化。6 至 18 時的日照因子為 sin(π × (時刻 − 6) ÷ 12)，夜間取零。溫度為 20 加 8 倍因子，濕度為 85 減 25 倍因子，照度為 8000 倍因子。",
+  "用日間正弦曲線示範變化。6 至 18 時的日照因子為 sin(π × (時刻 − 6) ÷ 12)，夜間取零。溫度與相對濕度曲線假設延後 2 小時，再分別以 20 加 8 倍、85 減 25 倍延遲因子計算，照度為 8000 倍因子。",
 ];
 const defaults = [3, 0, 4, 0, 0, 0, 1, 12];
 const max = [12, 1, 14, 5, 2, 2, 2, 23];
@@ -52,18 +52,23 @@ const colors = ["#437745", "#b55148", "#ba842b"];
 type Output = [string, string, string];
 export function simulate(j: number, x: number, t: number) {
   const day = Math.max(0, Math.sin((Math.PI * (x - 6)) / 12));
+  const delayed = Math.max(0, Math.sin((Math.PI * (x - 8)) / 12));
   const angle = (Math.atan(x ? 0.3 : 0.7) * 180) / Math.PI;
   const rows: Output[][] = [
     [["閉合狀態", x <= 5 ? "1" : "0", "0 或 1"]],
-    [["滑落角", angle.toFixed(1), "°"]],
-    [["葉片角度", String(Math.min(60, x * 6)), "°"]],
+    [["滑落角", angle.toFixed(3), "°"]],
+    [["葉片角度", String(+(60 * (1 - Math.exp(-x / 4))).toFixed(1)), "°"]],
     [["構造分類", ["夾合", "陷落", "黏附", "陷落", "吸入", "黏附"][x], "類別"]],
-    [["電導度", String([15, 80, 220][x]), "µS/cm"]],
+    [
+      ["電導度", String([15, 80, 220][x]), "µS/cm"],
+      ["TDS", String([9, 54, 121][x]), "mg/L"],
+      ["酸鹼度", String([6.3, 7.2, 5.8][x]), "pH"],
+    ],
     [["質量變化", String(-(x + 1) * t), "g"]],
     [["新葉數", String(Math.floor(t / [4, 2, 3][x])), "片"]],
     [
-      ["溫度", (20 + 8 * day).toFixed(1), "°C"],
-      ["相對濕度", (85 - 25 * day).toFixed(1), "%"],
+      ["溫度", (20 + 8 * delayed).toFixed(1), "°C"],
+      ["相對濕度", (85 - 25 * delayed).toFixed(1), "%"],
       ["照度", String(Math.round(8000 * day)), "lx"],
     ],
   ];
@@ -72,14 +77,44 @@ export function simulate(j: number, x: number, t: number) {
     (j === 5 ? " · 第 " + t + " 格" : j === 6 ? " · 第 " + t + " 週" : "");
   return { condition, rows: rows[j], day };
 }
-function Diagram({ j, x, t }: { j: number; x: number; t: number }) {
+function Diagram({
+  j,
+  x,
+  t,
+  signals,
+  slope,
+}: {
+  slope: number;
+  signals: number;
+  j: number;
+  x: number;
+  t: number;
+}) {
   const { rows, day } = simulate(j, x, t);
   const value = +rows[0][1],
-    ang = j === 0 ? (value ? 83 : 25) : value;
+    ang =
+      j === 0 ? (value && signals === 2 ? 83 : 25) : j === 1 ? slope : value;
+  const theta = (ang * Math.PI) / 180,
+    mu = x ? 0.3 : 0.7,
+    slip = Math.tan(theta) > mu;
+  const friction = slip ? mu * 0.8 * Math.cos(theta) : Math.sin(theta);
   return (
     <svg viewBox="0 0 400 205" className="diagram" aria-hidden="true">
       {j === 0 && (
         <g transform="translate(200 160)">
+          <path d="M-176 23H176" stroke="#54705f" />
+          {(signals === 1 ? [0] : [0, x]).map((u, k) => (
+            <path
+              key={k}
+              d={"M" + (-163 + u * 26) + " 23l5 -20 5 20"}
+              fill="none"
+              stroke="#af4634"
+              strokeWidth="3"
+            />
+          ))}
+          <text x="-179" y="-131">
+            訊號間隔 {x} 格
+          </text>
           <path d="M0 0 v42" stroke="#557f2a" strokeWidth="14" />
           {[-1, 1].map((s) => (
             <g key={s} transform={"scale(" + s + " 1)"}>
@@ -93,40 +128,92 @@ function Diagram({ j, x, t }: { j: number; x: number; t: number }) {
         </g>
       )}
       {j === 1 && (
-        <g transform={"translate(52 184) rotate(" + -ang + ")"}>
-          <path stroke="#456b44" strokeWidth="9" d="M0 0H306" />
-          <rect x="210" y="-40" width="54" height="36" rx="6" fill="#c96645" />
+        <g>
+          <defs>
+            <marker
+              id="arr"
+              orient="auto"
+              markerWidth="5"
+              markerHeight="5"
+              refX="4"
+              refY="2"
+            >
+              <path d="M0 0L4 2L0 4Z" fill="#8a3435" />
+            </marker>
+          </defs>
+          <path d="M38 150H375" stroke="#658576" strokeDasharray="4 4" />
+          <text x="222" y="62">
+            臨界角 {value}°
+          </text>
+          <text x="278" y="32">
+            μₛ = {x ? 0.3 : 0.7}
+          </text>
+          <g transform={"translate(38 150) rotate(" + -ang + ")"}>
+            <rect width="160" height="9" fill="#567349" />
+            <rect
+              x="54"
+              y="-32"
+              width="52"
+              height="32"
+              rx="4"
+              fill="#dc9950"
+              stroke="#ac6141"
+            />
+            <g
+              transform="translate(80 -16)"
+              stroke="#8a3435"
+              strokeWidth="2.7"
+              markerEnd="url(#arr)"
+            >
+              <path d={"M0 0v" + -44 * Math.cos((ang * Math.PI) / 180)} />
+              <path d={"M0 0h" + 44 * friction} />
+              <path transform={"rotate(" + ang + ")"} d="M0 0v44" />
+            </g>
+          </g>
+          <text x="227" y="104">
+            垂直斜面 · 支持力
+          </text>
+          <text x="227" y="134">
+            沿斜面 · {slip ? "動" : "靜"}摩擦力
+          </text>
+          <text x="227" y="164">
+            鉛直向下 · 重力
+          </text>
         </g>
       )}
       {j === 2 && (
-        <>
-          <path d="M48 180 H359 M48 180 V20" stroke="#52725c" fill="none" />
-          <path
-            d={
-              "M48 180 L" +
-              (48 + 21 * Math.min(x, 10)) +
-              " " +
-              (180 - value * 2.5) +
-              " H" +
-              (48 + 21 * x)
-            }
-            stroke="#39744c"
-            strokeWidth="5"
+        <g>
+          <path d="M25 170H376" stroke="#9eafa0" strokeDasharray="5 4" />
+          <g transform={"translate(45 170) rotate(" + -value + ")"}>
+            <path d="M0 0Q92 -27 157 0Q108 17 0 0" fill="#85b651" />
+            {Array.from({ length: 11 }, (_, k) => (
+              <g key={k} transform={"translate(" + (28 + k * 11) + " -6)"}>
+                <path d="M0 0 Q-2 -15 4 -23" stroke="#9c424e" fill="none" />
+                <circle cx="4" cy="-23" r="4" fill="#db5532" />
+              </g>
+            ))}
+          </g>
+          <text x="214" y="28">
+            葉片角度 {value}°
+          </text>
+          <polyline
+            points={Array.from(
+              { length: x + 1 },
+              (_, k) =>
+                222 +
+                10 * k +
+                "," +
+                (162 - 1.8 * +simulate(2, k, t).rows[0][1]),
+            ).join(" ")}
+            stroke="#307047"
+            strokeWidth="3"
             fill="none"
           />
-          <circle
-            cx={48 + 21 * x}
-            cy={180 - value * 2.5}
-            r="8"
-            fill="#bd5843"
-          />
-          <text x="58" y="21">
-            60°
+          <path d="M222 46V162H370" fill="none" stroke="#73877a" />
+          <text x="301" y="192">
+            時間格
           </text>
-          <text x="320" y="201">
-            時間
-          </text>
-        </>
+        </g>
       )}
       {j === 3 &&
         names.map((n, k) => (
@@ -170,26 +257,101 @@ function Diagram({ j, x, t }: { j: number; x: number; t: number }) {
             </text>
           </g>
         ))}
-      {j >= 4 &&
+      {j === 4 &&
+        options[4].map((v, k) => (
+          <g key={k} transform={"translate(" + (72 + 128 * k) + " 63)"}>
+            <path
+              d="M-37 0L-31 94H31L37 0"
+              fill="#d5edf3"
+              stroke="#4d7b81"
+              strokeWidth="3"
+            />
+            <path d="M-33 31H33L29 91H-29Z" fill="#88c9da" />
+            {Array.from({ length: 4 }, (_, m) => (
+              <path
+                key={m}
+                d={"M-30 " + (12 + m * 19) + " h12"}
+                stroke="#315868"
+              />
+            ))}
+            {x === k && (
+              <g>
+                <path d="M0 -22V58" stroke="#41535a" strokeWidth="11" />
+                <rect
+                  x="-40"
+                  y="-55"
+                  width="80"
+                  height="38"
+                  rx="7"
+                  fill="#16392c"
+                />
+                <text fill="white" y="-30" textAnchor="middle">
+                  {value}
+                </text>
+              </g>
+            )}
+            <text y="122" textAnchor="middle">
+              {v}
+            </text>
+          </g>
+        ))}
+      {j >= 5 &&
         j <= 6 &&
         options[j].map((item, k) => {
           const v = +simulate(j, k, t).rows[0][1],
-            h = j === 4 ? v * 0.63 : j === 5 ? 1.35 * (100 + v) : v * 21;
+            h = j === 5 ? 1.35 * (100 + v) : v * 10;
           return (
             <g
               key={k}
               transform={"translate(" + (k * 126 + 74) + " 165)"}
-              opacity={k === x ? 1 : 0.55}
+              opacity={k === x ? 1 : 0.86}
             >
-              <rect
-                x="-32"
-                y={-h}
-                height={h}
-                width="64"
-                rx="5"
-                fill={colors[k]}
-              />
-              <text textAnchor="middle" y={-h - 6}>
+              {j === 6 ? (
+                <g>
+                  <path d="M-28 -29H28L21 0H-21Z" fill="#a75e42" />
+                  <path d={"M0 -26v" + -h} stroke="#367642" strokeWidth="4" />
+                  {Array.from({ length: v }, (_, i) => (
+                    <path
+                      key={i}
+                      transform={
+                        "translate(0 " +
+                        (-28 - i * 10) +
+                        ") scale(" +
+                        (i % 2 ? 1 : -1) +
+                        " 1)"
+                      }
+                      d="M0 0Q14 -19 37 -14Q29 2 0 0"
+                      fill={i % 2 ? "#4f863a" : "#8aaf50"}
+                    />
+                  ))}
+                </g>
+              ) : (
+                <g>
+                  <rect
+                    x="-32"
+                    y="-135"
+                    width="64"
+                    height="135"
+                    fill="#d4e1e2"
+                  />
+                  <rect
+                    x="-32"
+                    y={-h}
+                    height={h}
+                    width="64"
+                    rx="5"
+                    fill="#8bc2d0"
+                  />
+                  <rect
+                    x="-32"
+                    y="-81"
+                    width="64"
+                    height="81"
+                    fill={colors[k]}
+                  />
+                </g>
+              )}
+              <text textAnchor="middle" y={j === 6 ? -h - 37 : -h - 6}>
                 {j === 5 ? 100 + v + " g" : v}
               </text>
               <text y="26" textAnchor="middle">
@@ -206,9 +368,12 @@ function Diagram({ j, x, t }: { j: number; x: number; t: number }) {
             rx="16"
             fill={"hsl(204,48%," + (18 + day * 59) + "%)"}
           />
+          <text x="18" y="26" fill={day > 0.6 ? "#12392b" : "white"}>
+            {x}:00　{rows[0][1]} °C
+          </text>
           <circle
             cx={x * 14 + 32}
-            cy={150 - day * 112}
+            cy={150 - day * 100}
             r="22"
             fill={day > 0.01 ? "#ffe083" : "#f8fbff"}
           />
@@ -242,7 +407,24 @@ function Simulator({
 }) {
   const [x, set] = useState(j === 3 ? modelIndex : defaults[j]),
     [t, tick] = useState(4);
-  const { condition, rows } = simulate(j, x, t);
+  const [signals, signal] = useState(2),
+    [slope, tilt] = useState(20),
+    [rep, individual] = useState(0);
+  let { condition, rows } = simulate(j, x, t);
+  if (j === 0) {
+    condition = signals === 1 ? "僅一個訊號" : condition + " · 兩個訊號";
+    if (signals === 1) rows[0][1] = "0";
+  }
+  if (j === 1)
+    condition +=
+      " · " +
+      slope +
+      "° · " +
+      (Math.tan((slope * Math.PI) / 180) > (x ? 0.3 : 0.7) ? "起滑" : "靜止");
+  if (j === 6) {
+    condition += " · 個體 " + (rep + 1);
+    rows[0][1] = String(Math.floor(Math.max(0, t - rep) / [4, 2, 3][x]));
+  }
 
   const collect = () =>
     rows.map(([metric, v, u]) => [
@@ -262,7 +444,13 @@ function Simulator({
       <div className="studio experiment">
         <em>V0{j + 1}　/　未校正的教學模型</em>
         <h2>{titles[j]}</h2>
-        <Diagram j={j} t={t} x={x} />
+        <Diagram
+          j={j}
+          t={j === 6 ? Math.max(0, t - rep) : t}
+          x={x}
+          signals={signals}
+          slope={slope}
+        />
         <label>
           {inputs[j]}　<b>{condition}</b>
           {options[j].length ? (
@@ -283,6 +471,42 @@ function Simulator({
             />
           )}
         </label>
+        {j === 0 && (
+          <label>
+            有效訊號數
+            <select value={signals} onChange={(e) => signal(+e.target.value)}>
+              <option value="1">一次</option>
+              <option value="2">兩次</option>
+            </select>
+          </label>
+        )}
+        {j === 1 && (
+          <label>
+            試驗角度 {slope}° ·{" "}
+            {Math.tan((slope * Math.PI) / 180) > (x ? 0.3 : 0.7)
+              ? "超過靜摩擦上限"
+              : "可維持靜止"}
+            <input
+              type="range"
+              min="0"
+              max="60"
+              value={slope}
+              onChange={(e) => tilt(+e.target.value)}
+            />
+          </label>
+        )}
+        {j === 6 && (
+          <label>
+            個體起始延遲（假設）
+            <select value={rep} onChange={(e) => individual(+e.target.value)}>
+              {[0, 1, 2].map((r) => (
+                <option key={r} value={r}>
+                  個體 {r + 1} · {r} 週
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         {(j === 5 || j === 6) && (
           <label>
             {j === 5 ? "時間格" : "週次"}
@@ -316,6 +540,9 @@ function Simulator({
           <button
             onClick={() => {
               set(defaults[j]);
+              signal(2);
+              tilt(20);
+              individual(0);
               tick(4);
             }}
           >

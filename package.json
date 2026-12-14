@@ -7,18 +7,22 @@
     "build": "tsc && vite build --mode publicsite",
     "teacher": "npm run build && vite build --mode teacher",
     "models": "node models.mjs",
-    "test:3d": "node check-d.mjs"
+    "test:3d": "node check-d.mjs",
+    "test:station": "node check-e.mjs",
+    "test:physics": "node test-physics.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
+    "@types/papaparse": "^5.5.3",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "echarts": "^6.1.0",
     "lucide-react": "^1.91.0",
+    "papaparse": "^5.7.1",
     "playwright": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

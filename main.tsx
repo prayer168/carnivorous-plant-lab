@@ -1,3 +1,5 @@
+import { Station } from "./station";
+import sundew from "./sundew.png";
 import React, { useState as state, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -6,6 +8,7 @@ import {
   NotebookText,
   Users,
   BookOpen,
+  Activity,
   Box,
   Leaf,
   FlaskConical,
@@ -280,6 +283,10 @@ function Home() {
         <a className="btn" href="#m04">
           <BookOpen />
           世界食蟲植物圖鑑
+        </a>
+        <a className="btn" href="#m08">
+          <Activity />
+          智慧栽培實驗室
         </a>
         <a className="btn" href="#m05">
           <Box />
@@ -756,7 +763,10 @@ function Other({ n, d, update }: Props & { n: number }) {
       <>
         {TEACHER && <Registry d={d} update={update} />}
         <h2>文獻審查進度</h2>
-        <p>29 筆來源入口，3 筆讀取節錄，全文審查尚未完成。</p>
+        <p>
+          原交付包 29 筆來源入口。Stage E 另整理 50 筆文獻與 40
+          項查核紀錄，詳見交付資料夾。正式教師審查尚未完成。
+        </p>
         <h2>待核對項目</h2>
         {holds.map((x, i) => (
           <p key={x}>
@@ -796,6 +806,26 @@ function Other({ n, d, update }: Props & { n: number }) {
         </form>
       </>
     );
+  if (n === 6)
+    return (
+      <>
+        <section className="botany">
+          <img src={sundew} alt="毛氈苔風格植物插畫" />
+          <h2>先觀察，再調整</h2>
+          <p>
+            先核對物種，再記錄水源、光照位置和葉片變化。每次只改一項條件，保留原始讀值。
+          </p>
+          <small>AI 示意圖，不能用於辨識物種。</small>
+        </section>
+        <section className="panel">
+          <h3>觀察日誌</h3>
+          <p>
+            同時記下水樣來源與校正編號。沒有紀錄時保留空值，避免把缺測誤當成零。物種專屬的溫度、光量及介質處方待查。
+          </p>
+          <a href="#m08">開啟環境觀察與生長紀錄 →</a>
+        </section>
+      </>
+    );
   if (n === 11)
     return (
       <>
@@ -814,7 +844,6 @@ function Other({ n, d, update }: Props & { n: number }) {
 
               6: "光照、溫度、水質與介質需要依物種核對。",
               7: "12 項探究活動尚待教師實測與審查。",
-              8: "九組介面尚未連接設備。感測數據待補，白皮書與校正紀錄待核。",
             } as Record<number, string>
           )[n]
         }
@@ -829,8 +858,10 @@ function App() {
     [d, change] = state(defaults);
   const [modelId, pickModel] = state(0);
   const [initial, begin] = state<Trial>({ plant: "", index: -1 });
+  const [mounted, mount] = state(route() === 8);
   const [visited, visit] = state(route() === 7);
   useEffect(() => {
+    if (n === 8) mount(true);
     if (n === 7) visit(true);
   }, [n]);
 
@@ -926,8 +957,13 @@ function App() {
               location.hash = href(7);
             }}
           />
-        ) : n === 7 ? null : (
+        ) : n === 7 || n === 8 ? null : (
           <Other key={n} n={n} d={d} update={update} />
+        )}
+        {mounted && (
+          <div hidden={n !== 8}>
+            <Station visible={n === 8} />
+          </div>
         )}
         {visited && (
           <div hidden={n !== 7}>
@@ -935,7 +971,7 @@ function App() {
           </div>
         )}
         <footer>
-          115 科教計畫 084　·　Stage D · 1.0　·　<a href="#m12">10 項待核對</a>
+          115 科教計畫 084　·　Stage E · 1.0　·　<a href="#m12">10 項待核對</a>
         </footer>
       </main>
     </>

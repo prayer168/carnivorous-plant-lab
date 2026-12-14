@@ -1,0 +1,338 @@
+{
+  "title": "Stage E｜斜面幾何、臨界角、反應邊界及水量",
+  "scope": ".experiment",
+  "steps": [
+    {
+      "click": "nav a[href=\"#m05\"]"
+    },
+    {
+      "click": ".modes button:nth-child(2)"
+    },
+    {
+      "click": ".items button:nth-child(1)"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "4"
+    },
+    {
+      "wait": 90,
+      "shot": "V1X4"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "5"
+    },
+    {
+      "wait": 90,
+      "shot": "V1X5"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "6"
+    },
+    {
+      "wait": 90,
+      "shot": "V1X6"
+    },
+    {
+      "click": ".items button:nth-child(2)"
+    },
+    {
+      "select": ".experiment select",
+      "value": "0"
+    },
+    {
+      "wait": 90,
+      "shot": "V2X0"
+    },
+    {
+      "select": ".experiment select",
+      "value": "1"
+    },
+    {
+      "wait": 90,
+      "shot": "V2X1"
+    },
+    {
+      "click": ".items button:nth-child(3)"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "0"
+    },
+    {
+      "wait": 90,
+      "shot": "V3X0"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "4"
+    },
+    {
+      "wait": 90,
+      "shot": "V3X4"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "14"
+    },
+    {
+      "wait": 90,
+      "shot": "V3X14"
+    },
+    {
+      "click": ".items button:nth-child(6)"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "0"
+    },
+    {
+      "wait": 90,
+      "shot": "V6X0"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "4"
+    },
+    {
+      "wait": 90,
+      "shot": "V6X4"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "12"
+    },
+    {
+      "wait": 90,
+      "shot": "V6X12"
+    },
+    {
+      "click": ".items button:nth-child(8)"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "0"
+    },
+    {
+      "wait": 90,
+      "shot": "V8X0"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "6"
+    },
+    {
+      "wait": 90,
+      "shot": "V8X6"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "12"
+    },
+    {
+      "wait": 90,
+      "shot": "V8X12"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "18"
+    },
+    {
+      "wait": 90,
+      "shot": "V8X18"
+    },
+    {
+      "fill": ".experiment input[type=range]",
+      "value": "23"
+    },
+    {
+      "wait": 90,
+      "shot": "V8X23"
+    }
+  ],
+  "probe": "()=>{const el=document.querySelector('.diagram rect[height=\"9\"]'); const m=el?.getCTM();const v=document.querySelector('.results strong').textContent;const g=document.querySelector('.diagram path[transform^=\"rotate\"]')?.getCTM();return {v:parseFloat(v)||0,closed:Number(v.startsWith('閉合')),angle:m?-Math.atan2(m.b,m.a)*180/Math.PI:0,g:g?g.b:0,day:parseFloat(document.querySelector('.results div:last-child strong').textContent)||0}}",
+  "checks": [
+    {
+      "id": "V1X4closed",
+      "group": "sync",
+      "level": "P1",
+      "label": "第1題 參數4 closed",
+      "read": "V1X4.closed",
+      "expect": 1,
+      "tol": 0.051
+    },
+    {
+      "id": "V1X5closed",
+      "group": "sync",
+      "level": "P1",
+      "label": "第1題 參數5 closed",
+      "read": "V1X5.closed",
+      "expect": 1,
+      "tol": 0.051
+    },
+    {
+      "id": "V1X6closed",
+      "group": "sync",
+      "level": "P1",
+      "label": "第1題 參數6 closed",
+      "read": "V1X6.closed",
+      "expect": 0,
+      "tol": 0.051
+    },
+    {
+      "id": "V2X0v",
+      "group": "model",
+      "level": "P1",
+      "label": "第2題 參數0 v",
+      "read": "V2X0.v",
+      "expect": 34.992,
+      "tol": 0.051
+    },
+    {
+      "id": "V2X0angle",
+      "group": "sync",
+      "level": "P1",
+      "label": "第2題 參數0 angle",
+      "read": "V2X0.angle",
+      "expect": 20,
+      "tol": 0.001
+    },
+    {
+      "id": "V2X0g",
+      "group": "sync",
+      "level": "P1",
+      "label": "第2題 參數0 g",
+      "read": "V2X0.g",
+      "expect": 0,
+      "tol": 0.001
+    },
+    {
+      "id": "V2X1v",
+      "group": "model",
+      "level": "P1",
+      "label": "第2題 參數1 v",
+      "read": "V2X1.v",
+      "expect": 16.699,
+      "tol": 0.051
+    },
+    {
+      "id": "V2X1angle",
+      "group": "sync",
+      "level": "P1",
+      "label": "第2題 參數1 angle",
+      "read": "V2X1.angle",
+      "expect": 20,
+      "tol": 0.001
+    },
+    {
+      "id": "V2X1g",
+      "group": "sync",
+      "level": "P1",
+      "label": "第2題 參數1 g",
+      "read": "V2X1.g",
+      "expect": 0,
+      "tol": 0.001
+    },
+    {
+      "id": "V3X0v",
+      "group": "model",
+      "level": "P1",
+      "label": "第3題 參數0 v",
+      "read": "V3X0.v",
+      "expect": 0,
+      "tol": 0.051
+    },
+    {
+      "id": "V3X4v",
+      "group": "model",
+      "level": "P1",
+      "label": "第3題 參數4 v",
+      "read": "V3X4.v",
+      "expect": 37.93,
+      "tol": 0.051
+    },
+    {
+      "id": "V3X14v",
+      "group": "model",
+      "level": "P1",
+      "label": "第3題 參數14 v",
+      "read": "V3X14.v",
+      "expect": 58.19,
+      "tol": 0.051
+    },
+    {
+      "id": "V6X0v",
+      "group": "model",
+      "level": "P1",
+      "label": "第6題 參數0 v",
+      "read": "V6X0.v",
+      "expect": 0,
+      "tol": 0.051
+    },
+    {
+      "id": "V6X4v",
+      "group": "model",
+      "level": "P1",
+      "label": "第6題 參數4 v",
+      "read": "V6X4.v",
+      "expect": -4,
+      "tol": 0.051
+    },
+    {
+      "id": "V6X12v",
+      "group": "model",
+      "level": "P1",
+      "label": "第6題 參數12 v",
+      "read": "V6X12.v",
+      "expect": -12,
+      "tol": 0.051
+    },
+    {
+      "id": "V8X0day",
+      "group": "sync",
+      "level": "P1",
+      "label": "第8題 參數0 day",
+      "read": "V8X0.day",
+      "expect": 0,
+      "tol": 0.051
+    },
+    {
+      "id": "V8X6day",
+      "group": "sync",
+      "level": "P1",
+      "label": "第8題 參數6 day",
+      "read": "V8X6.day",
+      "expect": 0,
+      "tol": 0.051
+    },
+    {
+      "id": "V8X12day",
+      "group": "sync",
+      "level": "P1",
+      "label": "第8題 參數12 day",
+      "read": "V8X12.day",
+      "expect": 8000,
+      "tol": 0.051
+    },
+    {
+      "id": "V8X18day",
+      "group": "sync",
+      "level": "P1",
+      "label": "第8題 參數18 day",
+      "read": "V8X18.day",
+      "expect": 0,
+      "tol": 0.051
+    },
+    {
+      "id": "V8X23day",
+      "group": "sync",
+      "level": "P1",
+      "label": "第8題 參數23 day",
+      "read": "V8X23.day",
+      "expect": 0,
+      "tol": 0.051
+    }
+  ]
+}

@@ -52,26 +52,26 @@ try {
         .nth(n - 1)
         .click();
     await nav(2);
-    await page.getByText("投影", { exact: true }).click();
+    await page.getByRole("button", { name: "投影", exact: true }).click();
     await page.keyboard.press("ArrowRight");
     await page.waitForSelector('article:has-text("研究方法")');
     await page.keyboard.press("Escape");
     await page.pdf({ path: "test-" + kind + ".pdf", preferCSSPageSize: true });
     if (!pub) {
       await nav(12);
-      const form = page.locator("form");
+      const form = page.locator("form:visible");
       for (const name of ["claim", "source_uri", "locator", "kind"])
         await form.locator("[name=" + name + "]").fill("test");
       await form.locator("[name=review_status]").selectOption("verified");
       await form.locator("button").click();
       await page.waitForSelector("text=編輯與核對");
       await nav(2);
-      await page.locator("summary").click();
+      await page.locator("summary:visible").click();
       await page.getByLabel("實到人次").fill("8");
       await page.getByLabel("實際開課應到人次").fill("0");
       await page.waitForSelector("text=分母為零");
       await page.getByLabel("實際開課應到人次").fill("10");
-      console.log(await page.locator("tbody").innerText());
+      console.log(await page.locator("tbody:visible").innerText());
       await page.waitForSelector("text=80.0%（8 / 10）");
       await nav(12);
       const download = page.waitForEvent("download");

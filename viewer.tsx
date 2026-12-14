@@ -63,6 +63,9 @@ const initial = [
   [1, 4.7, 4.8],
 ];
 export function Viewer({ id, go }: { id: number; go: () => void }) {
+  const [slow, speed] = useState(false),
+    [principle, explain] = useState(false);
+  const duration = slow ? 15600 : 5200;
   const box = useRef<HTMLDivElement>(null),
     pins = useRef<(HTMLSpanElement | null)[]>([]);
   const api = useRef<{
@@ -214,16 +217,16 @@ export function Viewer({ id, go }: { id: number; go: () => void }) {
   useEffect(() => {
     if (!playing) return;
     let frame = 0,
-      start = performance.now() - time * 5200;
+      start = performance.now() - time * duration;
     function tick(now: number) {
-      const t = Math.min(1, (now - start) / 5200);
+      const t = Math.min(1, (now - start) / duration);
       seek(t);
       if (t < 1) frame = requestAnimationFrame(tick);
       else play(false);
     }
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing]);
+  }, [playing, duration]);
   function reset() {
     play(false);
     seek(0);
@@ -358,6 +361,44 @@ export function Viewer({ id, go }: { id: number; go: () => void }) {
         </div>
       </div>
       <section className="readout">
+        <div className="switches">
+          <button aria-pressed={slow} onClick={() => speed(!slow)}>
+            慢動作 ×⅓
+          </button>
+          <button aria-pressed={principle} onClick={() => explain(!principle)}>
+            科學原理
+          </button>
+        </div>
+        {principle && (
+          <div className="guide">
+            <b>
+              {
+                [
+                  "曲率與翻轉",
+                  "重力與接觸",
+                  "局部反應",
+                  "自由落下",
+                  "流體與壓差",
+                  "表面黏附",
+                ][id]
+              }
+            </b>
+            <p>
+              {
+                [
+                  "葉面形變與轉動同時發生。訊號是觸發條件，播放時間並非生理反應時間。",
+                  "金球越過支撐邊界後向下加速。斜面摩擦實驗只解釋滑動條件，沒有解算昆蟲足部附著。",
+                  "靠近接觸點的細柄較早偏轉，各處反應並不同步。模型未量測黏力。",
+                  "落下距離與釋放後時間的平方成正比。到液面後的停留為示意。",
+                  "藍色標記代表流入方向。門打開時囊壁擴張，內外壓差驅動水流，流量未校正。",
+                  "短柄頂端顯示液滴。金球停留是黏附假設，沒有用葉片轉動代表吸力。",
+                ][id]
+              }
+            </p>
+            <progress max="100" value={time * 100} /> 動作進度{" "}
+            {Math.round(time * 100)}%
+          </div>
+        )}
         <em>觀察任務　/　0{phase + 1}</em>
         <h2>{names[id]}</h2>
         <p>{steps[id][phase]}</p>

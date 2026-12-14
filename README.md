@@ -24,3 +24,8 @@ npm run test:3d
 以瀏覽器開啟 `dist/publicsite/index.html`。測試需安裝 Chrome，驗證 12 個路由、三種視窗寬度、投影鍵盤操作和公開資料隔離。無需遠端 API。
 
 教師建置另需本機審查資料。請勿將教師輸出、私人備份或未核准的素材提交至此儲存庫。
+
+## Stage E · 智慧栽培
+入口 #m08。提供 3 × 3 互動架、五種指標、歷史回放、資料品質檢查、CSV 與證據筆記。示範讀值及模型參數並非實測。詳見 [本機服務與教師手冊](STATION.md)。本機接收器只開放回環位址，沒有硬體自動控制。
+
+在 Node 24、Python 3.11 以上與 Chrome 環境中，執行 npm run test:station 及 npm run test:physics 測試 API、SVG 邊界與 GLB 軌跡。physics-audit.json 是 Verify Content 3.0 的瀏覽器查核計畫。sundew.png 是生成插畫，僅裝飾觀察頁。
