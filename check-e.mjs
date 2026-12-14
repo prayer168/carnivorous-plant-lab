@@ -69,6 +69,20 @@ try {
     },
     device,
   );
+  const probe = { ...data, device_id: "probe", source: "manual" };
+  for (const invalid of [
+    { quality_flag: "missing" },
+    { missing_reason: "x" },
+    { calibration_ref: " " },
+    { observed_at: "2025-02-29T12:00:00Z" },
+    { observed_at: "2026-01-01T00:00:00+08:60" },
+  ])
+    await api(
+      write,
+      { readings: [probe, { ...probe, sensor_id: "b", ...invalid }] },
+      device,
+      422,
+    );
   const r = (await api(read)).readings;
   assert.equal(r.length, 6);
   assert.equal(r[0].quality_flag, "missing");
@@ -88,6 +102,27 @@ try {
     device,
     422,
   );
+  assert.equal((await api("/v1/modules")).modules.length, 9);
+  const compat = {
+    module_id: "A09",
+    sensor_id: "t",
+    timestamp: data.observed_at,
+    metric: "temperature",
+    value: 0,
+    unit: "C",
+    origin: "simulated",
+    quality: "valid",
+  };
+  await api("/v1/readings", compat, device, 401);
+  for (const sensor_id of ["t", "t2"])
+    assert.equal(
+      (await api("/v1/readings", { ...compat, sensor_id, device_id: "board" }))
+        .inserted,
+      1,
+    );
+  const paired = (await api("/v1/readings?module_id=A09")).readings;
+  assert.equal(paired.length, 2);
+  assert(paired.every((r) => r.value === 0 && r.origin === "simulated"));
   const p = await browser.newPage({
     viewport: { width: 1440, height: 1090 },
     deviceScaleFactor: 0.72,

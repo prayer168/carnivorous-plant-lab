@@ -35,26 +35,21 @@ function Chart({ rows, metric }: { rows: Reading[]; metric: Metric }) {
   useEffect(() => {
     if (!el.current) return;
     const chart = init(el.current, undefined, { renderer: "svg" });
-    const series = [
-      ...new Set(
-        rows.map(
-          (r) => r.zone_id + " · " + sources[r.source] + " · " + r.device_id,
-        ),
-      ),
-    ].map((name) => ({
+    const seriesName = (r: Reading) =>
+      [r.zone_id, sources[r.source], r.device_id, r.sensor_id]
+        .filter(Boolean)
+        .join(" · ");
+    const series = [...new Set(rows.map((r) => seriesName(r)))].map((name) => ({
       name,
       type: "line",
+      lineStyle: { width: metric === "ph" ? 0 : 2 },
       smooth: false,
       symbolSize: 7,
       showSymbol: true,
       connectNulls: false,
       showAllSymbol: true,
       data: rows
-        .filter(
-          (r) =>
-            name ===
-            r.zone_id + " · " + sources[r.source] + " · " + r.device_id,
-        )
+        .filter((r) => name === seriesName(r))
         .map((r) => [
           Date.parse(r.observed_at),
           r.quality_flag === "valid" ? r.value : null,
@@ -722,6 +717,7 @@ export function Station({ visible }: { visible: boolean }) {
             {sensor
               ? "取樣 " +
                 stamp(sensor.observed_at) +
+                (sensor.observed_at < current ? "（先前取樣）" : "") +
                 " · " +
                 sensor.device_id +
                 " · " +
@@ -773,7 +769,8 @@ export function Station({ visible }: { visible: boolean }) {
         </label>
         {rows.length > 0 && <Chart rows={rows} metric={metric} />}
         <p>
-          各指標保留回放當下最近一筆，取樣時刻可能不同。圖表只畫通過格式檢查的值。明列缺測處斷線，未上報的間隔不代表連續監測。共享空氣及燈具的格位不能當作獨立處理複本。
+          水樣 pH
+          只標記取樣點。不同探頭分開繪製。各指標保留回放當下最近一筆，取樣時刻可能不同。圖表只畫通過格式檢查的值。明列缺測處斷線，未上報的間隔不代表連續監測。共享空氣及燈具的格位不能當作獨立處理複本。
         </p>
         <details>
           <summary>檢視原始紀錄（{rows.length}）</summary>
@@ -786,12 +783,13 @@ export function Station({ visible }: { visible: boolean }) {
                     "格位",
                     "數值",
                     "裝置",
+                    "探頭",
                     "來源",
                     "狀態",
                     "樣品",
                     "校正",
                     "缺測原因",
-                    "接收時間",
+                    "接收時間（原時區）",
                   ].map((h) => (
                     <th key={h}>{h}</th>
                   ))}
@@ -808,6 +806,7 @@ export function Station({ visible }: { visible: boolean }) {
                         r.zone_id,
                         show(r),
                         r.device_id,
+                        r.sensor_id,
                         sources[r.source],
                         quality[r.quality_flag],
                         r.sample_id,

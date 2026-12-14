@@ -31,7 +31,10 @@ try {
       await page.setViewportSize({ width, height: 960 });
       for (let i = 1; i <= 12; i++) {
         const hash = "#m" + String(i).padStart(2, "0");
-        await page.evaluate((h) => (location.hash = h), hash);
+        await page.evaluate(
+          (h) => (location.hash = h),
+          width === 768 ? hash.replace("#", "#/") : hash,
+        );
         await page.waitForSelector('nav a[aria-current][href="' + hash + '"]', {
           state: "attached",
         });

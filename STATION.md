@@ -41,9 +41,11 @@ python uplink.py sample.csv
 | value / missing_reason | 數值或 null；CSV 缺測留空，接收器要求原因，零是有效數字。 |
 | quality_flag | valid、missing、out_of_range、suspect、uncalibrated、duplicate、clock_skew。格式通過不代表儀器已認證。異常包含濕度越界、照度或濃度負值、時間超前五分鐘等。水樣 pH 0–14 為本課檢查範圍。 |
 | calibration_ref / sample_id | 實測保留校正紀錄編號；pH 另需水樣編號。依儀器文件核對兩點校正與水溫，不用氣溫代替水溫。 |
-| idempotency_key | 可自訂唯一鍵，預設按裝置、格位、時間、指標、來源及樣品去重。內容衝突整批拒絕。 |
+| idempotency_key | 可自訂唯一鍵，預設按裝置、探頭、格位、時間、指標、來源及樣品去重。內容衝突整批拒絕。 |
 
 ## API 與限制
+- 另支援交付規格的教師端 GET /v1/modules、GET /v1/readings?module_id=A01 及 POST /v1/readings。傳入單筆 module_id、timestamp、metric、unit、value、sensor_id、origin 和 quality。可帶 device_id、calibration_id、sample_id、missing_reason。板號省略時按探頭號檢查綁定。A01 對應 Z01，依序至 A09。單位沿用上表，不接受無單位相對亮度當作 lux。
+- 時間使用含時區的 ISO 日期時間，網頁以毫秒分辨取樣。缺測請勿填數字，量測數字請勿附缺測原因。換探頭時請記錄新序號。水樣酸鹼值以離散點呈現。
 - GET /api/v1/zones 返回格位與安裝歷程。POST /bind 使用 zone_id、device_id、installed_at。GET /api/v1/readings 可用 zone_id、from、to，最多一萬筆。POST /api/v1/ingest/readings 接單筆或 readings 陣列，最多一千筆，接收器每批原子寫入。uplink.py 每五百筆送一批。POST /notebook 追加筆記版本，GET /notebook 讀取最近一百版。
 - 同一台電腦若已執行舊版 AI-SIM 於 8000 埠，輸入舊版授權值後可讀最近 500 筆。此路徑只讀，不轉寫舊站。舊版原本只有四種指標，CO₂ 交由新版服務。不要在共用機器上啟動未知來源的上游服務。
 - 所有 API 均要求 Authorization Bearer。Teacher 可讀寫，Device 僅能上傳。個別裝置的身分認證及硬體驗收仍需現場完成。投影只顯示教學內容，勿暴露金鑰、私人檔案路徑或學生紀錄。

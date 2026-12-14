@@ -87,7 +87,15 @@ export function Atlas({
     (p) =>
       (!trap || trap === p.trap_type) &&
       (!group || p.genus === group) &&
-      [p.name, p.scientific_name, p.id, p.area, p.family, p.biome]
+      [
+        p.name,
+        p.scientific_name,
+        p.id,
+        p.area,
+        p.family,
+        p.biome,
+        p.spelling || "",
+      ]
         .join(" ")
         .toLowerCase()
         .includes(q.trim().toLowerCase()),

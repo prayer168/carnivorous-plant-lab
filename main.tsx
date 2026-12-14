@@ -93,7 +93,8 @@ const sources = [
 ];
 const href = (n: number) => "#m" + String(n).padStart(2, "0");
 const route = () =>
-  names.findIndex((_, i) => href(i + 1) === location.hash) + 1 || 1;
+  names.findIndex((_, i) => href(i + 1) === location.hash.replace("#/", "#")) +
+    1 || 1;
 const missing = "待補";
 const save = (name: string, obj: unknown) => {
   const a = document.createElement("a");
@@ -137,7 +138,7 @@ type Evidence = {
 };
 const defaults = {
   date: "2026-12-13",
-  version: "B1.0",
+  version: "F1.0",
   notes: chapters.map(() => ""),
   counts: ["", "", "", ""],
   pairs: "",
@@ -145,14 +146,27 @@ const defaults = {
   records: [] as Evidence[],
 };
 type Data = typeof defaults;
+function realDate(s: string) {
+  return (
+    /^\d{4}-\d\d-\d\d$/.test(s) &&
+    Number.isFinite(Date.parse(s)) &&
+    new Date(s).toISOString().startsWith(s)
+  );
+}
 function calculate(d: Data) {
   const valid = d.records.filter(
-    (e) => e.review_status === "verified" && e.date <= d.date,
+    (e) =>
+      e.review_status === "verified" &&
+      realDate(e.date) &&
+      realDate(d.date) &&
+      e.date <= d.date,
   );
   const has = (s: string) => valid.some((e) => e.topic === s);
   const ratio = (i: number, s: string) => {
     const [a, b] = d.counts.slice(i, i + 2);
     if (!has(s) || !a || !b) return missing;
+    if (!Number.isSafeInteger(+a) || !Number.isSafeInteger(+b))
+      return "人次或組週數待核對";
     return +b === 0
       ? "分母為零，未計算"
       : +a > +b
@@ -164,7 +178,13 @@ function calculate(d: Data) {
     .filter((x) => x.trim())
     .map((x) => x.split(/[,，]/).map((y) => y.trim()));
   const complete = pairs.filter(
-    (x) => x.length === 2 && x.every((y) => y !== "" && Number.isFinite(+y)),
+    (x) =>
+      x.length === 2 &&
+      x.every(
+        (y) =>
+          /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(y) &&
+          Math.abs(+y) <= Number.MAX_SAFE_INTEGER,
+      ),
   );
   const n = complete.length;
   const mean = (i: number) =>
@@ -521,6 +541,7 @@ function Registry({ d, update }: Props) {
                   arr.length === n &&
                   arr.every((x) => typeof x === "string");
                 if (
+                  !realDate(obj.date) ||
                   !strings(obj.notes, 7) ||
                   !strings(obj.counts, 4) ||
                   !strings([obj.date, obj.reason, obj.pairs, obj.version], 4) ||
@@ -543,10 +564,15 @@ function Registry({ d, update }: Props) {
                         ],
                         8,
                       ) &&
+                      realDate(r.date) &&
+                      r.id.trim() &&
+                      r.claim.trim() &&
                       sections.includes(r.topic) &&
                       Object.hasOwn(status, r.review_status) &&
                       r.visibility === "private" &&
-                      (r.sha256 === null || typeof r.sha256 === "string"),
+                      (r.sha256 === null ||
+                        (typeof r.sha256 === "string" &&
+                          /^[a-f0-9]{64}$/.test(r.sha256))),
                   )
                 )
                   throw Error();
@@ -581,7 +607,11 @@ function Registry({ d, update }: Props) {
                 ),
                 (b) => b.toString(16).padStart(2, "0"),
               ).join("")
-            : edit?.sha256 || null;
+            : edit &&
+                fields.get("source_uri") === edit.source_uri &&
+                fields.get("version") === edit.version
+              ? edit.sha256
+              : null;
           const rec = {
             ...Object.fromEntries(fields),
             id: edit?.id || "EV-" + crypto.randomUUID().slice(0, 8),
@@ -656,6 +686,9 @@ function Registry({ d, update }: Props) {
             <input type="file" name="file" />
           </label>
         </div>
+        {edit?.sha256 && (
+          <p>更換來源或版本時請重新選檔，否則會清除原檔的 SHA-256。</p>
+        )}
         <button>儲存證據</button>
         {edit && (
           <button type="button" onClick={() => pick(null)}>
@@ -971,7 +1004,7 @@ function App() {
           </div>
         )}
         <footer>
-          115 科教計畫 084　·　Stage E · 1.0　·　<a href="#m12">10 項待核對</a>
+          115 科教計畫 084　·　Stage F · 1.0　·　<a href="#m12">10 項待核對</a>
         </footer>
       </main>
     </>

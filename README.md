@@ -29,3 +29,9 @@ npm run test:3d
 入口 #m08。提供 3 × 3 互動架、五種指標、歷史回放、資料品質檢查、CSV 與證據筆記。示範讀值及模型參數並非實測。詳見 [本機服務與教師手冊](STATION.md)。本機接收器只開放回環位址，沒有硬體自動控制。
 
 在 Node 24、Python 3.11 以上與 Chrome 環境中，執行 npm run test:station 及 npm run test:physics 測試 API、SVG 邊界與 GLB 軌跡。physics-audit.json 是 Verify Content 3.0 的瀏覽器查核計畫。sundew.png 是生成插畫，僅裝飾觀察頁。
+
+## Stage F · 驗收
+
+同時支援 #m01 與 #/m01 兩種網址格式，依序至第 12 頁。建置後執行 npm run test:final，檢查日曆、數字、缺測、探頭去重及三種視窗共 144 組模型視角。標籤碰撞或超出視窗時會暫時隱藏，旋轉或縮放可重新查看。
+
+npm run test:physics 另按每一整數角度檢查乾、濕斜面 0° 到 60° 的向量和。以重力大小為單位，靜止時合力為零，滑動時沿坡向下的分量為 sin θ − μk cos θ。取樣軌跡與畫面會寫入 qa-output。這些檢查驗證教學模型與程式的行為，現場校正及科學審查仍須另行完成。

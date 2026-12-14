@@ -85,8 +85,15 @@ export function normalize(raw: any, index = 0): Reading {
   if (units[metric as Metric] !== unit)
     fail("單位應為 " + units[metric as Metric]);
   const when = raw.observed_at || raw.timestamp || "";
-  if (!/T.*(Z|[+-]\d\d:\d\d)$/.test(when) || !Number.isFinite(Date.parse(when)))
-    fail("量測時間需含時區");
+  if (
+    typeof when !== "string" ||
+    !/^(?!0000)\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,6})?)?(Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(
+      when,
+    ) ||
+    !Number.isFinite(Date.parse(when)) ||
+    new Date(when.slice(0, 10)).toISOString().slice(0, 10) !== when.slice(0, 10)
+  )
+    fail("請檢查量測日期、時間及時區");
   const observed_at = new Date(when).toISOString();
   const src = raw.source || raw.origin;
   const source: Source = ["measured", "manual", "simulated"].includes(src)
@@ -96,6 +103,15 @@ export function normalize(raw: any, index = 0): Reading {
       : "unknown";
   const device_id = String(raw.device_id || raw.sensor_id || "").trim();
   if (!device_id) fail("缺少裝置識別碼");
+  if (
+    raw.value != null &&
+    ((typeof raw.value !== "string" && typeof raw.value !== "number") ||
+      (String(raw.value).trim() &&
+        !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(
+          String(raw.value).trim(),
+        )))
+  )
+    fail("數值格式錯誤");
   const value =
     raw.value == null || String(raw.value).trim() === ""
       ? null
@@ -111,6 +127,11 @@ export function normalize(raw: any, index = 0): Reading {
     ).trim(),
     sample_id = String(raw.sample_id || "").trim();
   if (!Object.hasOwn(quality, q)) q = "suspect";
+  if (
+    value !== null &&
+    (q === "missing" || String(raw.missing_reason || "").trim())
+  )
+    fail("缺測時數值須留空");
   if (value === null) q = "missing";
   else if (
     (metric === "humidity" && (value > 100 || value < 0)) ||
@@ -145,7 +166,15 @@ export function normalize(raw: any, index = 0): Reading {
     sensor_id: String(raw.sensor_id || ""),
     id: String(
       raw.id ||
-        [zone_id, device_id, metric, observed_at, sample_id, source].join("/"),
+        [
+          zone_id,
+          device_id,
+          raw.sensor_id || "",
+          metric,
+          observed_at,
+          sample_id,
+          source,
+        ].join("/"),
     ),
   };
 }
@@ -157,6 +186,7 @@ export function checked(rows: any[]) {
         key = [
           r.zone_id,
           r.device_id,
+          r.sensor_id,
           r.metric,
           r.observed_at,
           r.source,

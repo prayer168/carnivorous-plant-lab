@@ -130,15 +130,37 @@ export function Viewer({ id, go }: { id: number; go: () => void }) {
       if (mixer) mixer.setTime(time * 0.99999);
       renderer.localClippingEnabled = clip;
       renderer.render(scene, camera);
+      const bounds = host.getBoundingClientRect();
+      const occupied = Array.from(host.querySelectorAll(".stamp,.zoom"), (e) =>
+        e.getBoundingClientRect(),
+      );
       pins.current.forEach((p, i) => {
         const pin = root?.getObjectByName("pin" + i);
         if (!p || !pin) return;
         pin.getWorldPosition(pos);
-        p.style.visibility =
-          clip && plane.distanceToPoint(pos) < -0.03 ? "hidden" : "visible";
+        p.style.visibility = "hidden";
+        if (p.hidden || (clip && plane.distanceToPoint(pos) < 0)) return;
         pos.project(camera);
         p.style.left = 50 + 50 * pos.x + "%";
         p.style.top = 50 - 50 * pos.y + "%";
+        const r = p.getBoundingClientRect();
+        if (
+          Math.abs(pos.z) > 1 ||
+          r.left < bounds.left + 3 ||
+          r.right > bounds.right - 3 ||
+          r.top < bounds.top + 3 ||
+          r.bottom + 11 > bounds.bottom ||
+          occupied.some(
+            (s) =>
+              r.left < s.right + 4 &&
+              r.right > s.left - 4 &&
+              r.top < s.bottom + 12 &&
+              r.bottom + 12 > s.top,
+          )
+        )
+          return;
+        p.style.visibility = "visible";
+        occupied.push(r);
       });
     }
     function resize() {
@@ -213,7 +235,7 @@ export function Viewer({ id, go }: { id: number; go: () => void }) {
       renderer.forceContextLoss();
     };
   }, [id, alt]);
-  useEffect(() => api.current?.render(), [time, clip, labels]);
+  useEffect(() => api.current?.render(), [time, clip, labels, loaded]);
   useEffect(() => {
     if (!playing) return;
     let frame = 0,
@@ -421,7 +443,7 @@ export function Viewer({ id, go }: { id: number; go: () => void }) {
         <button onClick={go}>試試互動模擬 →</button>
         <details>
           <summary>操作與模型檔</summary>
-          拖曳或聚焦模型後用方向鍵旋轉，滾輪或加減鍵縮放。空白鍵播放。剖面會隱藏模型的一側。
+          拖曳或聚焦模型後用方向鍵旋轉，滾輪或加減鍵縮放。空白鍵播放。剖面會隱藏模型的一側。標籤太靠近邊界或彼此重疊時會暫時隱藏，可旋轉或調整視角查看。
           <p>
             <a href={url} download={code + ".glb"}>
               下載 {code} GLB

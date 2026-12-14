@@ -96,6 +96,7 @@
   box-shadow: 0 2px 7px #283f232b;
 }
 .pin:after {
+  transform: translateX(-50%);
   content: "";
   position: absolute;
   left: 50%;

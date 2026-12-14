@@ -117,6 +117,45 @@ try {
       await p.getByRole("button", { name: "重設參數" }).click();
     }
   }
+  await p.locator(".items button").nth(1).click();
+  const sweep = [];
+  for (const wet of [0, 1]) {
+    await p
+      .locator(".experiment label select")
+      .first()
+      .selectOption(String(wet));
+    const slider = p.locator(".experiment label input[type=range]").first();
+    for (let deg = 0; deg <= 60; deg++) {
+      await slider.press(deg ? "ArrowRight" : "Home");
+      const state = await p.locator(".diagram").evaluate((svg) => {
+        const paths = [...svg.querySelectorAll("g[marker-end] path")];
+        return {
+          forces: paths.map((a) => {
+            const m = a.getCTM(),
+              q = a.getPointAtLength(a.getTotalLength());
+            return [m.a * q.x + m.c * q.y, m.b * q.x + m.d * q.y];
+          }),
+          marker: getComputedStyle(paths[1]).markerEnd,
+          slip: svg.textContent.includes("動摩擦力"),
+        };
+      });
+      const [n, f, g] = state.forces,
+        rad = (deg * Math.PI) / 180,
+        mu = wet ? 0.3 : 0.7;
+      const sliding = Math.sin(rad) > mu * Math.cos(rad);
+      assert.equal(state.slip, sliding);
+      if (!deg) assert.equal(state.marker, "none");
+      const residual = n.map((v, k) => (v + f[k] + g[k]) / g[1]);
+      const acceleration = sliding
+        ? Math.sin(rad) - 0.8 * mu * Math.cos(rad)
+        : 0;
+      assert(Math.abs(residual[0] + acceleration * Math.cos(rad)) < 0.0001);
+      assert(Math.abs(residual[1] - acceleration * Math.sin(rad)) < 0.0001);
+      sweep.push({ wet, deg, residual, sliding });
+    }
+  }
+  writeFileSync("qa-output/slope.json", JSON.stringify(sweep, null, 2));
+  console.log("PASS 122 slope force balances");
   writeFileSync("qa-output/traces.json", JSON.stringify(log, null, 2));
   assert(
     !log.some((x) => x.clip?.length || x.overlap || x.result?.includes("NaN")),
